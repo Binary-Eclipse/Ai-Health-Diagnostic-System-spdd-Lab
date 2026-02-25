@@ -1,4 +1,4 @@
-> jump
+> click below (navigation)
 - [guide for team members](#-for-forks--team-members)
 - [guide for project lead](#-for-origin--main--root--project-lead)
 <br><br><br><br>
