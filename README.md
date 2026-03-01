@@ -6,6 +6,10 @@
 - after you are done with work, do "Contribute" &rarr; "Pull Request"
 - team lead will merge the PR after review, to main
 
+### # related repo
+- parent [link](https://github.com/Binary-Eclipse/Ai-Health-Diagnostic-System-spdd-Lab)
+- fork/b1tranger [link](https://github.com/b1tranger/b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab)
+
 # Ai-Health-Diagnostic-System-spdd-Lab
 AI-powered health diagnostic system integrating symptom prediction, X-ray analysis, risk forecasting, and smart doctor recommendations.
 
