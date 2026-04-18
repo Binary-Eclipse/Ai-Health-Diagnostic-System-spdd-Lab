@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Upload Scan / Report",
+    "description": "Upload your X-rays, CT scans, MRI scans, or enter your symptoms through our secure platform.",
+    "icon": "https://cdn-icons-png.flaticon.com/512/2910/2910770.png"
+  },
+  {
+    "title": "X-ray Analysis",
+    "description": "Detect fractures, pneumonia, and other conditions using our AI-powered image analysis.",
+    "icon": "https://cdn-icons-png.flaticon.com/512/2910/2910771.png"
+  },
+  {
+    "title": "Get Diagnosis",
+    "description": "Receive detailed diagnostic insights with confidence scores and recommended next steps.",
+    "icon": "https://cdn-icons-png.flaticon.com/512/2910/2910772.png"
+  }
+]
