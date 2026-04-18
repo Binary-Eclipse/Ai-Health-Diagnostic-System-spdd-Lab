@@ -155,3 +155,37 @@ To maintain project cleanliness and ensure the build system works correctly, rel
 
 > [!IMPORTANT]
 > **Path Resolution**: After moving files, verify that all import statements (especially those using relative paths like `../../componenets/...`) still resolve correctly. It is recommended to run `npm install` and `npm run dev` immediately after the merge to identify broken paths.
+
+---
+
+## 7. How to Run the Frontend Code
+
+Follow these steps to run the frontend project locally during development:
+
+### Prerequisites
+- **Node.js**: Ensure you have Node.js installed (LTS version recommended).
+- **Package Manager**: npm (comes with Node.js) or Yarn.
+
+### Setup Instructions
+1.  **Navigate to the Project Directory**:
+    Open your terminal and change the directory to the frontend code location:
+    ```bash
+    cd "Front-End/Joy/code"
+    ```
+2.  **Install Dependencies**:
+    Install the required libraries and packages listed in `package.json`:
+    ```bash
+    npm install
+    ```
+3.  **Start the Development Server**:
+    Launch the Vite development server with Hot Module Replacement (HMR):
+    ```bash
+    npm run dev
+    ```
+4.  **Access the Application**:
+    Once the server starts, it will provide a local URL (typically `http://localhost:5173`). Open this URL in your web browser to view the application.
+
+### Other Commands
+- **Build for Production**: `npm run build` (Generates optimized files in the `dist` folder).
+- **Preview Production Build**: `npm run preview` (Runs the built application locally).
+- **Linting**: `npm run lint` (Checks the code for style and syntax errors).
