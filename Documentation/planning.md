@@ -1,3 +1,4 @@
+```
 [3/10, 01:39] Helal Uddin Patwary (Shakil) (CSE55-086, UITS): @⁨all⁩ guys tomorrow you all get a taks list with deadline, proper GitHub setup , description of project, roadmap and work plan
 [3/10, 01:40] Helal Uddin Patwary (Shakil) (CSE55-086, UITS): And I will give you the initial design it can be modify some functionality not many things
 [3/10, 01:41] Helal Uddin Patwary (Shakil) (CSE55-086, UITS): And you must have knowledge about GitHub clone ,fork,merge
@@ -62,3 +63,4 @@ Dash board er 1st page  add Kore dibo
 [3/17, 22:18] b1tranger: নিজের fork এ কাজ করবা
 [3/17, 22:19] b1tranger: দেখিয়ে দিবোনে
 [3/17, 22:19] b1tranger: একই জিনিস
+```
