@@ -144,7 +144,7 @@ To maintain project cleanliness and ensure the build system works correctly, rel
 
 1.  **Source Code (`src`)**: 
     - Move all contents of `Front-End/Joy/code/src` to `Final/src`.
-    - Ensure the `componenets` directory is moved intact (you may consider renaming it to `components` during the merge, but ensure all import paths are updated accordingly).
+    - Ensure the `componenets` directory is moved intact (you may <mark>consider renaming it to `components`</mark> during the merge, but <mark>ensure all import paths are updated accordingly</mark>).
 2.  **Configuration Files**:
     - Move `package.json`, `vite.config.js`, and `tailwind.config.js` (if present) to the `Final` root.
     - **Merge Dependencies**: If `Final` already has a `package.json`, manually merge the `dependencies` and `devDependencies` from the frontend to avoid overwriting existing backend or shared libraries.
