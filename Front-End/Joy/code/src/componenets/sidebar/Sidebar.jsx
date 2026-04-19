@@ -1,7 +1,7 @@
 import { Brain, BrainCircuit, ClipboardMinus, Grid2X2, LogOut, Menu, Stethoscope, Upload, UserRoundPen, X } from 'lucide-react';
 import React, { useState } from 'react';
 import logo from '../../assets/logo.png';
-import Dashboard from '../dashboard_sec/DashBoard/Dashboard';
+import Dashboard from '../dashboard_sec/dashboard/Dashboard';
 
 
 

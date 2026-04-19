@@ -1,6 +1,6 @@
 
 import { use } from 'react';
-import Cards_3 from './cards_3';
+import Cards_3 from './Cards_3';
 
 const Card_3 = ({data_3}) => {
     const card_data_3=use(data_3)
