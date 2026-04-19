@@ -31,6 +31,8 @@ jobs:
           cd Front-End/Joy/code
           npm ci
           npm run build
+        env:
+          VITE_BASE_PATH: /b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab/
 
       - name: Deploy 🚀
         uses: JamesIves/github-pages-deploy-action@v4

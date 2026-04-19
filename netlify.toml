@@ -8,6 +8,9 @@
   # The directory that contains the build output
   publish = "dist"
 
+[build.environment]
+  VITE_BASE_PATH = "/"
+
 [[redirects]]
   # This handles client-side routing in React (if you use React Router)
   from = "/*"
