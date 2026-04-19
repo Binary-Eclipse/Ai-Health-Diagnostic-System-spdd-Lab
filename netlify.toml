@@ -1,0 +1,15 @@
+[build]
+  # The directory where the source code is located
+  base = "Front-End/Joy/code"
+  
+  # The command to build the application
+  command = "npm run build"
+  
+  # The directory that contains the build output
+  publish = "dist"
+
+[[redirects]]
+  # This handles client-side routing in React (if you use React Router)
+  from = "/*"
+  to = "/index.html"
+  status = 200
