@@ -5,7 +5,7 @@ import Dashboard from '../dashboard_sec/dashboard/Dashboard';
 
 
 
-const dashboard_cards=fetch('dashboard.json').then(res=>res.json());
+const dashboard_cards=fetch(`${import.meta.env.BASE_URL}dashboard.json`).then(res=>res.json());
 
 
 

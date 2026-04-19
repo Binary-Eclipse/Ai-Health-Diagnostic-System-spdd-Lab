@@ -6,7 +6,7 @@ import Recentscan from './Recentscan.jsx';
 import Score from './Score.jsx';
 
 
-const recentscan=fetch('recentscan.json').then(res=>res.json())
+const recentscan=fetch(`${import.meta.env.BASE_URL}recentscan.json`).then(res=>res.json())
 console.log(recentscan)
 
 const Dashboard = ({dashboard_cards}) => {

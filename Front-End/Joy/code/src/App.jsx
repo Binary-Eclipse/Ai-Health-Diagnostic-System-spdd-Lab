@@ -10,9 +10,9 @@ import Sidebar from './componenets/sidebar/Sidebar'
 import { Suspense, useState } from 'react'
 
 
-const data=fetch('home_card_1.json').then(res=>res.json())
-const data_2=fetch('home_card_2.json').then(res=>res.json())
-const data_3=fetch('home_card_3.json').then(res=>res.json())
+const data=fetch(`${import.meta.env.BASE_URL}home_card_1.json`).then(res=>res.json())
+const data_2=fetch(`${import.meta.env.BASE_URL}home_card_2.json`).then(res=>res.json())
+const data_3=fetch(`${import.meta.env.BASE_URL}home_card_3.json`).then(res=>res.json())
 
 
 
