@@ -12,6 +12,10 @@
 - fork/Joy [link](https://github.com/joygoswaminiloy2023-droid/Ai-Health-Diagnostic-System-spdd-Lab)
 - fork/Ornob [link](https://github.com/ORNOB-083/ornob.Ai-Health-Diagnostic-System-spdd-Lab#)
 
+#reference videos
+- [Heart Disease Prediction using Machine Learning | Part 1 | End to End ML Project| Final Year Project At A Glance!](https://www.youtube.com/watch?v=gEjdmKu_tn8)
+
+
 # Ai-Health-Diagnostic-System-spdd-Lab
 AI-powered health diagnostic system integrating symptom prediction, X-ray analysis, risk forecasting, and smart doctor recommendations.
 
