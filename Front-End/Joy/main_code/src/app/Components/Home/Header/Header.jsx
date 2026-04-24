@@ -44,10 +44,13 @@ const Header = () => {
               <a className="text-lg hover:text-green-500 cursor-pointer">How it works</a>
               <a className="text-lg hover:text-green-500 cursor-pointer">Diagnostics</a>
 
-              <Link href="/Dashboard" className="btn border-none rounded-2xl bg-[#14b8a6] text-white font-semibold gap-2">
-                <Play className="w-4 h-4" />
-                Get Started
-              </Link>
+             <Link 
+  href="/Dashboard" 
+  className="btn border-none rounded-2xl bg-[#14b8a6] hover:bg-[#0d9488] text-white font-semibold gap-2 px-6 shadow-lg shadow-teal-200/50 transition-all active:scale-95"
+>
+  <Play className="w-4 h-4 fill-current" />
+  Get Started
+</Link>
             </div>
           </div>
         </div>
