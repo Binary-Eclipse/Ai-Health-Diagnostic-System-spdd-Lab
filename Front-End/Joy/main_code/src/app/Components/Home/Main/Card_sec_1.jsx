@@ -17,7 +17,7 @@ const Card_sec_1 = ({ data, index }) => {
     };
 
     return (
-        <div className="group w-full bg-white border border-gray-100 shadow-sm rounded-[2rem] p-8 transition-all duration-300 hover:shadow-xl hover:border-[#19bf82]/30 hover:-translate-y-2 cursor-pointer">
+        <div className="group w-full bg-white border border-gray-100 shadow-sm rounded-4xl p-8 transition-all duration-300 hover:shadow-xl hover:border-[#19bf82]/30 hover:-translate-y-2 cursor-pointer">
             <div className="flex flex-col space-y-5">
 
                 {/* ICON BOX: Changes to green bg and white icon on group-hover */}
