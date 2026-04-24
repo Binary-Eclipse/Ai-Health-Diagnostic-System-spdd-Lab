@@ -17,7 +17,7 @@ const Card_sec_2 = ({ data, index }) => {
     
 
     return (
-        <div className={`relative bg-white p-10 rounded-[2.5rem] shadow-2xl shadow-gray-200/40 border border-gray-50 flex flex-col items-start text-left transition-all duration-500 hover:shadow-emerald-100/50  mx-4 my-6`}>
+        <div className="group relative bg-white p-10 rounded-[2.5rem] shadow-2xl shadow-gray-200/40 border border-gray-50 flex flex-col items-start text-left transition-all duration-500 hover:shadow-xl  hover:border-[#19bf82]/30 hover:-translate-y-2 cursor-pointer  mx-4 my-6">
             
             {/* The Gradient Circle Background */}
        
@@ -27,20 +27,20 @@ const Card_sec_2 = ({ data, index }) => {
 
             {/* Icon Box with the specific Gradient */}
             <div className="relative z-10 bg-linear-to-br from-[#16bc97] via-[#16bc97] to-[#1dc270] p-5 rounded-2xl mb-8 shadow-lg shadow-emerald-200/50">
-                <div className="flex items-center justify-center">
+                <div className="flex items-center justify-center group-hover:bg-[#19bf82]">
                     {rendericon()}
                 </div>
             </div>
 
             {/* Content */}
-            <div className="relative z-10">
-                <h3 className="text-2xl font-extrabold text-slate-800 mb-4 tracking-tight">
-                    {title}
-                </h3>
-                <p className="text-gray-500 leading-relaxed font-medium text-lg">
-                    {description}
-                </p>
-            </div>
+             <div className="space-y-2">
+                    <h2 className="text-xl font-bold text-slate-800 transition-colors duration-300 group-hover:text-[#19bf82]">
+                        {title}
+                    </h2>
+                    <p className="text-gray-500 font-medium leading-relaxed">
+                        {description}
+                    </p>
+                </div>
         </div>
     );
 };

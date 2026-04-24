@@ -2,6 +2,7 @@ import { ArrowRight, Play, Star } from 'lucide-react';
 
 import heroimg from "../../../../assets/hero_img.jpg"
 import Image from 'next/image';
+import Link from 'next/link';
 
 const Header = () => {
 
@@ -43,10 +44,10 @@ const Header = () => {
               <a className="text-lg hover:text-green-500 cursor-pointer">How it works</a>
               <a className="text-lg hover:text-green-500 cursor-pointer">Diagnostics</a>
 
-              <button  className="btn border-none rounded-2xl bg-[#14b8a6] text-white font-semibold gap-2">
+              <Link href="/Dashboard" className="btn border-none rounded-2xl bg-[#14b8a6] text-white font-semibold gap-2">
                 <Play className="w-4 h-4" />
                 Get Started
-              </button>
+              </Link>
             </div>
           </div>
         </div>
