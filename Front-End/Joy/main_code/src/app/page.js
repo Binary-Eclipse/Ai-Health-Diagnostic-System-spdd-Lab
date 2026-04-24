@@ -14,6 +14,7 @@ import Card_sec_3 from "./Components/Home/Main/Card_sec_3";
 
 
 
+
 export default async function Home() {
   const loadData=await data();
   const loadData_2=await data_2();
@@ -53,6 +54,8 @@ export default async function Home() {
 
 </main>
       <Foot></Foot>
+
+     
     </div>
   );
 }
