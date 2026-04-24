@@ -5,8 +5,7 @@ const Card_sec_1 = ({ data, index }) => {
     const { value, title, description } = data;
 
     const rendericon = () => {
-        // Keeping your if/else logic
-        // Using 'currentColor' so the parent div can control the icon color
+        
         if (index === 0) {
             return <FiTarget size={30} />;
         } else if (index === 1) {

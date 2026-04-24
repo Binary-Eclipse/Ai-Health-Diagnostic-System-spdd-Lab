@@ -12,8 +12,8 @@ const Foot = () => {
     Join thousands of users who trust MediScan AI for accurate health diagnostics
   </p>
 
-  <button className="bg-white text-gray-800 px-6 py-3 rounded-lg font-medium 
-                     hover:bg-gray-100 transition duration-300 inline-flex items-center gap-2">
+  <button className="bg-white  px-6 py-3 rounded-lg font-medium 
+                     hover:bg-gray-100 transition duration-300 inline-flex items-center gap-2 text-green-600">
     Start Your Diagnosis Now
     <span>→</span>
   </button>
