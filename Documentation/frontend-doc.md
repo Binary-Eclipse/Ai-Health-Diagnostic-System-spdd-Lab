@@ -25,8 +25,8 @@ Currently, the frontend project (`Front-End/Joy/code`) primarily implements the 
 
 | Feature | Status | Location / Note |
 | :--- | :--- | :--- |
-| Landing Page | **Implemented** | `App.jsx`, `componenets/Home/` |
-| Dashboard UI | **Implemented** | `componenets/dashboard_sec/dashboard/` |
+| Landing Page | **Implemented** | `App.jsx`, `components/Home/` |
+| Dashboard UI | **Implemented** | `components/dashboard_sec/dashboard/` |
 | Text/Image Input | **Mocked/UI Only** | Basic structures in Dashboard. |
 | Bengali Voice Input | **Pending** | Requires integration with Speech-to-Text APIs. |
 | Data Fusion & AI Triage| **Pending** | Logical processing layer (usually Backend). |
@@ -76,7 +76,7 @@ function runAITriage(fusedContext) {
 | `src/App.jsx` | Main layout and routing controller (Landing vs Dashboard). |
 | `src/index.css` | Global styles, including Tailwind CSS directives. |
 | `src/App.css` | Specific styles for the App component. |
-| `src/componenets/` | Directory containing all React components (Note: Folder name contains a typo). |
+| `src/components/` | Directory containing all React components. |
 | `src/assets/` | Static assets like images and icons. |
 | `package.json` | Project dependencies and scripts. |
 | `vite.config.js` | Vite build tool configuration. |
@@ -104,7 +104,7 @@ function runAITriage(fusedContext) {
 
 ## 4. In-Depth File Analysis: `dashboard_sec`
 
-The `dashboard_sec` directory (located at `src/componenets/dashboard_sec/dashboard`) contains the core components for the "DisplayResults" part of the workflow.
+The `dashboard_sec` directory (located at `src/components/dashboard_sec/dashboard`) contains the core components for the "DisplayResults" part of the workflow.
 
 - **Dashboard.jsx**:
     - Acts as the main container for the user's health overview.
@@ -144,7 +144,7 @@ To maintain project cleanliness and ensure the build system works correctly, rel
 
 1.  **Source Code (`src`)**: 
     - Move all contents of `Front-End/Joy/code/src` to `Final/src`.
-    - Ensure the `componenets` directory is moved intact (you may <mark>consider renaming it to `components`</mark> during the merge, but <mark>ensure all import paths are updated accordingly</mark>).
+    - Ensure the `components` directory is moved intact.
 2.  **Configuration Files**:
     - Move `package.json`, `vite.config.js`, and `tailwind.config.js` (if present) to the `Final` root.
     - **Merge Dependencies**: If `Final` already has a `package.json`, manually merge the `dependencies` and `devDependencies` from the frontend to avoid overwriting existing backend or shared libraries.
@@ -154,7 +154,7 @@ To maintain project cleanliness and ensure the build system works correctly, rel
     - Ensure `index.html` from the frontend is placed in the `Final` root or merged if an existing entry point exists.
 
 > [!IMPORTANT]
-> **Path Resolution**: After moving files, verify that all import statements (especially those using relative paths like `../../componenets/...`) still resolve correctly. It is recommended to run `npm install` and `npm run dev` immediately after the merge to identify broken paths.
+> **Path Resolution**: After moving files, verify that all import statements (especially those using relative paths like `../../components/...`) still resolve correctly. It is recommended to run `npm install` and `npm run dev` immediately after the merge to identify broken paths.
 
 ---
 
