@@ -178,6 +178,17 @@ Deploy each component to a free/cheap managed service:
 | **AI Service (FastAPI)** | Railway or Hugging Face Spaces | Free tier | Heavy — may need paid tier |
 | **Database (PostgreSQL)** | Neon or Railway Postgres | Free tier | Supports pgvector |
 
+> **⚠️ Note on AI Service Hosting Requirements:**
+> The `ai-service` is "Heavy" because it loads a full PyTorch ResNet-50 model into memory. 
+> - **Resource Requirements**: It needs at least **1.5 GB to 2 GB of RAM** just to start up, plus ~2 GB of disk space for the PyTorch dependencies.
+> - **The Problem**: Free tiers on Railway (500MB RAM) or Hugging Face Spaces (16GB RAM for free but slow CPU spin-ups) might struggle or crash with "Out of Memory" (OOM) errors.
+> 
+> **How to reduce the load for free hosting:**
+> 1. **Use ONNX Runtime**: Convert the `.pth` model to an `.onnx` model. ONNX Runtime is extremely lightweight and fast for CPU inference, removing the need to install the massive 2GB `torch` library.
+> 2. **Use a Smaller CNN**: Swap ResNet-50 for `MobileNetV3` or `EfficientNet-B0`. They require much less RAM (often < 300MB) while maintaining decent accuracy.
+> 3. **Quantization**: Apply INT8 or FP16 quantization to the model weights to halve the memory footprint.
+> 4. **Offload entirely**: Skip hosting the Python AI service and use a third-party Vision API (like Gemini Pro Vision, if supported, or AWS Rekognition) directly from your Node.js backend.
+
 #### Frontend deployment (Vercel)
 ```bash
 cd client
