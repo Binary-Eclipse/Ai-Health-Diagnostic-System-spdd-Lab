@@ -167,7 +167,26 @@ There are two recommended approaches: **fully managed (easiest)** and **VPS (mos
 
 ---
 
-### Option A — Cloud Managed Services (Recommended for a University Project)
+### Option A — Best Free Plan for Demo (Vercel + Railway + Hugging Face)
+
+Deploy each component to the optimal free tier service:
+
+| Component | Service | Cost | Notes |
+|---|---|---|---|
+| **Frontend (React)** | Vercel | Free | Lightning fast, never sleeps |
+| **Backend (Node.js)** | Railway | Free tier | 500MB RAM is plenty for Node.js |
+| **AI Service (FastAPI)** | Hugging Face Spaces | Free tier | 16GB RAM for PyTorch, **will sleep** if inactive |
+| **Database (PostgreSQL)** | Railway Postgres | Free tier | Includes pgvector, integrated with backend |
+
+> **⚠️ Note on Hugging Face "Sleep Mode":**
+> After 48 hours of inactivity, Hugging Face puts your Space to sleep. **You must manually click "Restart" on your Space 10 minutes before your project presentation** to avoid a 5-minute cold start delay in front of your professors.
+
+#### Step-by-Step Guide
+Please see [`HOSTING_PLAN.md`](HOSTING_PLAN.md) for the exact step-by-step instructions to deploy this specific setup.
+
+---
+
+### Option B — Alternative Managed Services
 
 Deploy each component to a free/cheap managed service:
 
@@ -219,7 +238,7 @@ REACT_APP_API_URL=https://your-backend.railway.app
 
 ---
 
-### Option B — VPS Deployment (DigitalOcean / Linode / AWS EC2)
+### Option C — VPS Deployment (DigitalOcean / Linode / AWS EC2)
 
 Deploy the entire `docker-compose.yml` stack on a single Linux server.
 
@@ -319,3 +338,90 @@ And set `REACT_APP_API_URL=https://yourdomain.com/api` in your hosting provider'
 - [ ] Enable JWT authentication for all `/api/triage` and `/api/reports` routes
 - [ ] Ensure `.env` files are in `.gitignore` and never committed
 - [ ] Review Gemini API rate limits and set up billing alerts in Google Cloud Console
+- [ ] Configure Hugging Face Space visibility appropriately (Public Spaces mean anyone can hit your AI endpoint, consider using tokens for production).
+
+---
+
+## 5. Appendix: PyTorch to ONNX Conversion Guide
+
+refer to [5.1 pytorch and onnx.md](../AI/b1tranger/prompts/5.1%20pytorch%20and%20onnx.md) for further notes on this
+
+If you decide to host the AI service on a heavily constrained server (like Railway's 500MB tier), you must convert your PyTorch model to ONNX format to eliminate the heavy PyTorch dependency.
+
+### Step 1: Export the Model (Run locally on your machine)
+
+Create a short Python script (`export_onnx.py`) to convert your trained `.pth` model to an `.onnx` file:
+
+```python
+import torch
+import torchvision.models as models
+
+# 1. Load your trained PyTorch model architecture
+model = models.resnet50()
+
+# 2. Load the trained weights (if you have them)
+# model.load_state_dict(torch.load("my_trained_xray_model.pth"))
+model.eval() # Set it to testing/evaluation mode
+
+# 3. Create a dummy blank image (1 image, 3 color channels, 224x224 pixels)
+dummy_input = torch.randn(1, 3, 224, 224)
+
+# 4. Export it to ONNX format
+torch.onnx.export(
+    model, 
+    dummy_input, 
+    "optimized_xray_model.onnx", 
+    input_names=["input"], 
+    output_names=["output"]
+)
+print("Conversion complete: optimized_xray_model.onnx generated!")
+```
+
+### Step 2: Update the AI Service Dependencies
+
+In `Final/ai-health-system/ai-service/requirements.txt`:
+1. **Delete**: `torch` and `torchvision`.
+2. **Add**: `onnxruntime` and `numpy`.
+
+### Step 3: Update `cnn_inference.py`
+
+Modify `Final/ai-health-system/ai-service/app/processors/cnn_inference.py` to use `onnxruntime` instead of `torch`:
+
+```python
+import onnxruntime as ort
+import numpy as np
+from PIL import Image
+
+# Load the ONNX model session
+ort_session = ort.InferenceSession("optimized_xray_model.onnx")
+
+def preprocess_image(image: Image.Image) -> np.ndarray:
+    # Manual preprocessing without torchvision
+    image = image.resize((224, 224))
+    img_array = np.array(image, dtype=np.float32) / 255.0
+    
+    # Normalize with ImageNet mean and std
+    mean = np.array([0.485, 0.456, 0.406])
+    std = np.array([0.229, 0.224, 0.225])
+    img_array = (img_array - mean) / std
+    
+    # Transpose to (channels, height, width) and add batch dimension
+    img_array = np.transpose(img_array, (2, 0, 1))
+    img_array = np.expand_dims(img_array, axis=0)
+    return img_array
+
+def run_inference(image: Image.Image):
+    input_array = preprocess_image(image)
+    
+    # Run the model!
+    ort_inputs = {ort_session.get_inputs()[0].name: input_array}
+    ort_outs = ort_session.run(None, ort_inputs)
+    
+    # The rest of the post-processing (softmax, argmax) is done via numpy
+    predictions = ort_outs[0][0]
+    predicted_idx = np.argmax(predictions)
+    
+    return predicted_idx
+```
+
+This simple switch drops your AI Service's RAM usage from ~1.5GB down to ~200MB, making it perfectly viable for almost any free hosting tier!
