@@ -1,3 +1,11 @@
+
+
+---
+
+# Remove .env from final commit
+
+---
+
 # AI Health Diagnostic System — Demo Hosting Plan
 
 This guide outlines the optimal step-by-step deployment process to host the project for a live university presentation using entirely free tiers.
