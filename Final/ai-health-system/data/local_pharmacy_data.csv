@@ -1,6 +1,21 @@
-MedicineName,BasePrice,CurrentPrice,Region
-Paracetamol,12.50,15.00,Dhaka
-Azithromycin,32.00,35.00,Dhaka
-Napa Extend,10.00,12.00,Chittagong
-Entacyd,5.00,5.50,Dhaka
-Fexo,8.00,9.00,Sylhet
+name,base_price,current_price,region,change_pct,unit
+Paracetamol (500mg),12.50,15.00,Dhaka,+20%,tablet
+Azithromycin (500mg),32.00,35.00,Dhaka,-8.6%,tablet
+Napa Extend,10.00,12.00,Chittagong,+20%,tablet
+Entacyd (Antacid),5.00,5.50,Dhaka,+10%,tablet
+Fexo (Fexofenadine 120mg),8.00,9.00,Sylhet,+12.5%,tablet
+Amoxicillin (500mg),18.00,20.00,Dhaka,+11.1%,tablet
+Metronidazole (400mg),6.00,7.00,Rajshahi,+16.7%,tablet
+ORS Saline (WHO),15.00,15.00,Dhaka,0%,packet
+Ciprofloxacin (500mg),22.00,24.00,Chittagong,+9.1%,tablet
+Ranitidine (150mg),4.50,5.00,Dhaka,+11.1%,tablet
+Insulin (Regular 100IU),350.00,380.00,Dhaka,+8.6%,vial
+Salbutamol Inhaler,110.00,120.00,Dhaka,+9.1%,inhaler
+Doxycycline (100mg),14.00,16.00,Sylhet,+14.3%,tablet
+Ceftriaxone (1g IV),280.00,310.00,Dhaka,+10.7%,vial
+Omeprazole (20mg),5.50,6.00,Khulna,+9.1%,tablet
+Losartan (50mg),12.00,13.00,Dhaka,+8.3%,tablet
+Amlodipine (5mg),8.00,9.00,Chittagong,+12.5%,tablet
+Metformin (500mg),6.00,6.50,Dhaka,+8.3%,tablet
+Ibuprofen (400mg),10.00,11.00,Rajshahi,+10%,tablet
+Antifungal Cream (Clotrimazole),35.00,38.00,Dhaka,+8.6%,tube
