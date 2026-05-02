@@ -1,12 +1,12 @@
 
 import './App.css'
 
-import Header from './componenets/Home/Header/Header'
-import Card from './componenets/Home/Cards/Card'
-import Card_2 from './componenets/Home/Cards/Card_2'
-import Card_3 from './componenets/Home/Cards/Card_3'
-import Foot from './componenets/Home/Footer/Foot'
-import Sidebar from './componenets/sidebar/Sidebar'
+import Header from './components/Home/Header/Header'
+import Card from './components/Home/Cards/Card'
+import Card_2 from './components/Home/Cards/Card_2'
+import Card_3 from './components/Home/Cards/Card_3'
+import Foot from './components/Home/Footer/Foot'
+import Sidebar from './components/sidebar/Sidebar'
 import { Suspense, useState } from 'react'
 
 
