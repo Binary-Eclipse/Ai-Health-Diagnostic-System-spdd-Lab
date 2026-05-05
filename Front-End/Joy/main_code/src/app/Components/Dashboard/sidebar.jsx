@@ -31,7 +31,7 @@ const Sidebar = ({ children }) => {
 
   return (
     <div className="flex min-h-screen bg-gray-50 overflow-hidden">
-      {/* Checkbox Hack for Mobile Toggle */}
+
       <input type="checkbox" id="sidebar-toggle" className="hidden peer" />
 
       {/* --- SIDEBAR --- */}
@@ -42,20 +42,20 @@ const Sidebar = ({ children }) => {
         lg:w-80 lg:static lg:translate-x-0
       ">
         
-        {/* Toggle Button / Logo Section */}
+  
         <div className="flex items-center p-4 lg:p-6 h-20">
-          {/* Mobile: Hamburger/Close inside the sidebar rail */}
+        
           <label htmlFor="sidebar-toggle" className="lg:hidden cursor-pointer text-gray-400 hover:text-white">
             <div className="peer-checked:hidden">
               <Menu size={24} className="mx-auto" />
             </div>
-            {/* Show X when the checkbox is checked via CSS peer selectors */}
+           
             <div className="hidden">
-               {/* We use a sibling selector trick below to swap icons */}
+               
             </div>
           </label>
 
-          {/* Logo - Hidden on mobile rail, shown on mobile expanded & desktop */}
+        
           <div className="hidden lg:flex items-center gap-3">
             <Image src={logo} alt="Logo" width={36} height={36} />
             <h1 className="text-2xl font-bold whitespace-nowrap">
@@ -63,7 +63,7 @@ const Sidebar = ({ children }) => {
             </h1>
           </div>
 
-          {/* Logo for Mobile Expanded State (only visible when checkbox checked) */}
+     
           <div className="hidden peer-checked:flex lg:hidden items-center gap-3 ml-4">
              <Image src={logo} alt="Logo" width={30} height={30} />
              <span className="font-bold whitespace-nowrap">MediScanAI</span>
@@ -72,7 +72,7 @@ const Sidebar = ({ children }) => {
 
         <hr className="border-gray-700/50 mx-4 mb-6" />
 
-        {/* Navigation */}
+       
         <nav className="flex-1 px-2 lg:px-4 space-y-2 overflow-y-auto overflow-x-hidden">
           {navItems.map((item) => {
             const isActive = pathname === item.path;
@@ -110,15 +110,15 @@ const Sidebar = ({ children }) => {
         </div>
       </aside>
 
-      {/* --- MOBILE OVERLAY --- */}
+
       <label 
         htmlFor="sidebar-toggle" 
         className="fixed inset-0 bg-black/40 z-40 hidden peer-checked:block lg:hidden transition-opacity"
       />
 
-      {/* --- MAIN CONTENT --- */}
+    
       <div className="flex-1 flex flex-col w-full  h-screen overflow-y-auto">
-        {/* Mobile Spacer (for the fixed sidebar rail) */}
+       
         <main className="p-4 md:p-8 ml-16 lg:ml-0">
           {children}
         </main>
