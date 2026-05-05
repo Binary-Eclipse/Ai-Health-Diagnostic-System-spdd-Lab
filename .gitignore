@@ -5,3 +5,5 @@
 *.ini
 /Final/ai-health-system/server/node_modules
 /Final/ai-health-system/client/node_modules
+Final/ai-health-system/.env
+Final/ai-health-system/server/.env
