@@ -27,7 +27,7 @@ export default function Loading() {
           />
         </svg>
         
-        {/* Scanning Glow Dot */}
+       
         <div className="scan-dot"></div>
       </div>
 

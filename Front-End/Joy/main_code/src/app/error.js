@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 
 export default function Error({ error, reset }) {
   useEffect(() => {
-    // Log the error to an analytics provider (like Sentry)
+
     console.error("Runtime Error:", error)
   }, [error])
 

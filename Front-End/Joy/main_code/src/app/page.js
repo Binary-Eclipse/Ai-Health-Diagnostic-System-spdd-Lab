@@ -3,12 +3,13 @@ import Header from "./Components/Home/Header/Header";
 import Foot from "./Components/Home/Footer/Foot";
 import Card_sec_1 from "./Components/Home/Main/Card_sec_1";
 import Card_sec_2 from "./Components/Home/Main/Card_sec_2";
+import Card_sec_3 from "./Components/Home/Main/Card_sec_3";
 
 // data
 import { data } from "../lib/loaddata";
 import { data_2 } from "../lib/loaddata";
 import { data_3 } from "../lib/loaddata";
-import Card_sec_3 from "./Components/Home/Main/Card_sec_3";
+
 
 
 

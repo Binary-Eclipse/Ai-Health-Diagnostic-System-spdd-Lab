@@ -45,7 +45,7 @@ const Header = () => {
               <a className="text-lg hover:text-green-500 cursor-pointer">Diagnostics</a>
 
              <Link 
-  href="/Dashboard" 
+  href="Dash" 
   className="btn border-none rounded-2xl bg-[#14b8a6] hover:bg-[#0d9488] text-white font-semibold gap-2 px-6 shadow-lg shadow-teal-200/50 transition-all active:scale-95"
 >
   <Play className="w-4 h-4 fill-current" />
@@ -64,10 +64,10 @@ const Header = () => {
             <li><a className="hover:bg-gray-100 rounded-lg">How it works</a></li>
             <li><a className="hover:bg-gray-100 rounded-lg">Diagnostics</a></li>
 
-            <button  className="btn btn-success text-white font-semibold mt-4 gap-2">
+            <Link href="Dash" className="btn btn-success text-white font-semibold mt-4 gap-2">
               <Play className="w-4 h-4" />
               Get Started
-            </button>
+            </Link>
           </ul>
         </div>
       </div>
