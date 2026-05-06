@@ -1,0 +1,41 @@
+name: Deploy Frontend to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Front-End/Joy/code/**'
+      - '.github/workflows/deploy.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛎️
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ⚙️
+        uses: actions/setup-node@v4
+        with:
+          node-env: production
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: Front-End/Joy/code/package-lock.json
+
+      - name: Install and Build 🔧
+        run: |
+          cd Front-End/Joy/code
+          npm ci
+          npm run build
+        env:
+          VITE_BASE_PATH: /b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab/
+
+      - name: Deploy 🚀
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: Front-End/Joy/code/dist
+          branch: gh-pages

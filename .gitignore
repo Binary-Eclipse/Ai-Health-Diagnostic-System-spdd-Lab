@@ -3,3 +3,7 @@
 /Documentation/b1tranger/archive
 /Presentation/b1tranger/New folder
 *.ini
+/Final/ai-health-system/server/node_modules
+/Final/ai-health-system/client/node_modules
+Final/ai-health-system/.env
+Final/ai-health-system/server/.env
