@@ -11,40 +11,62 @@ import {
 } from 'recharts';
 
 const data = [
-  { title: "Cardiovascular", value: 27 },
-  { title: "Respiratory", value: 21 },
-  { title: "Diabetes", value: 25 },
+  { title: "Cardio", value: 27 },
+  { title: "Resp", value: 21 },
+  { title: "Diab", value: 25 },
   { title: "Other", value: 14 }
 ];
 
 const SimpleBarChart = () => {
   return (
-    <div className="w-[300px] h-[250px] md:w-full md:h-[350px]">
+    <div className="w-full max-w-[calc(100vw-40px)] h-[250px] md:h-[400px] mx-auto">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
           data={data}
-          margin={{ top: 10, right: 10, left: 0, bottom: 10 }}
+          margin={{ top: 10, right: 10, left: -20, bottom: 20 }}
         >
-          <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="title" />
-          <YAxis />
-          <Tooltip />
-          <Legend />
+          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
+          
+          <XAxis 
+            dataKey="title" 
+            tick={{ fontSize: 12, fill: '#64748b' }} 
+            interval={0}
+            angle={-20}
+            textAnchor="end"
+            height={50}
+            axisLine={false}
+            tickLine={false}
+          />
+          
+          <YAxis 
+            tick={{ fontSize: 12, fill: '#64748b' }} 
+            axisLine={false}
+            tickLine={false}
+          />
+          
+          <Tooltip 
+            cursor={{ fill: '#f8fafc' }} 
+            contentStyle={{ 
+                borderRadius: '12px', 
+                border: 'none', 
+                boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' 
+            }}
+          />
+          
+          <Legend verticalAlign="top" align="right" wrapperStyle={{ paddingBottom: '20px' }} />
 
           <Bar
             dataKey="value"
-            barSize={40}
+          
+            maxBarSize={80}
             fill="#14b8a6"
             activeBar={{
-              fill: '#def3f2',
-              stroke: '#14b8a6'
+              fill: '#0f766e',
             }}
-            radius={[4, 4, 0, 0]}
+            radius={[6, 6, 0, 0]}
           />
         </BarChart>
       </ResponsiveContainer>
-
-    
     </div>
   );
 };

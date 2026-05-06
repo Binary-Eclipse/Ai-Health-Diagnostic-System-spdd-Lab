@@ -8,7 +8,7 @@
     "actions": "View"
   },
   {
-    "type": "Blood Test - Complete Blood Count",
+    "type": "Blood Test ",
     "date": "2026-03-05",
     "diagnosis": "Slight Anemia Detected",
     "confidence": 88,

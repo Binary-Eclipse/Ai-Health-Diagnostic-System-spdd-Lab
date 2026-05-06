@@ -19,14 +19,15 @@ import logo from '../../../assets/logo.png';
 
 const Sidebar = ({ children }) => {
   const pathname = usePathname();
+  console.log(pathname)
 
   const navItems = [
     { name: 'Dashboard', path: '/Dash', icon: <Grid2X2 size={20} /> },
-    { name: 'Upload Scan', path: '/upload-scan', icon: <Upload size={20} /> },
-    { name: 'Symptom Scan', path: '/symptom-scan', icon: <Stethoscope size={20} /> },
-    { name: 'Medical Reports', path: '/medical-reports', icon: <ClipboardMinus size={20} /> },
+    { name: 'Upload Scan', path: '/UploadScan', icon: <Upload size={20} /> },
+    { name: 'Symptom Scan', path: '/SymptomScan', icon: <Stethoscope size={20} /> },
+    { name: 'Medical Reports', path: '/MedicalReport', icon: <ClipboardMinus size={20} /> },
     { name: 'AI Insights', path: '/ai-insights', icon: <BrainCircuit size={20} /> },
-    { name: 'Profile', path: '/profile', icon: <UserRoundPen size={20} /> },
+    { name: 'Profile', path: '/Profile', icon: <UserRoundPen size={20} /> },
   ];
 
   return (
