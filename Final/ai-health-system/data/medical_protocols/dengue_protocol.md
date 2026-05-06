@@ -1,18 +1,13 @@
-# Dengue Management Protocol (Bangladesh)
+# Medical Protocol Reference: Dengue
 
-## Clinical Symptoms
-- High fever (104°F)
-- Severe headache
-- Pain behind eyes
-- Muscle and joint pain
-- Skin rash
+=== DENGUE ===
+Symptom Profile: Skin Rash, Chills, Joint Pain, Vomiting, Fatigue, High Fever, Headache, Nausea, Loss Of Appetite, Pain Behind The Eyes, Back Pain, Malaise, Muscle Pain, Red Spots Over Body.
 
-## Triage Levels
-- **Stable**: Normal appetite, no bleeding.
-- **Urgent**: Persistent vomiting, abdominal pain.
-- **Emergency**: Platelet count < 50,000, hematocrit rising, hypotension (Shock Syndrome).
+Triage Guidelines:
+  - STABLE: Unlikely for this profile. Monitor closely.
+  - URGENT: Early-stage presentation with manageable fever or pain. Refer for priority clinical evaluation.
+  - EMERGENCY: Standard active presentation of Dengue with high-risk signs like High Fever. Immediate medical attention or call 999.
 
-## Recommended Action
-1. Increase fluid intake.
-2. Monitor platelet count daily.
-3. Hospitalize if "Urgent" signs appear.
+General Guidance:
+- Always require clinical assessment to rule out severe complications.
+- Use this symptom profile to assist Gemini reasoning in determining proper triage categorization.
