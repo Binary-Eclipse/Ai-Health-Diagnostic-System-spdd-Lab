@@ -119,15 +119,10 @@ const Sidebar = ({ children }) => {
         </main>
       </div>
 
-      <style jsx global>{`
-        /* Target the text labels based on the hidden checkbox state */
-        #sidebar-toggle:checked ~ aside span {
-          display: block !important;
-        }
-        #sidebar-toggle:checked ~ aside {
-          width: 288px !important; /* 72 units */
-        }
-      `}</style>
+      <style dangerouslySetInnerHTML={{ __html: `
+        #sidebar-toggle:checked ~ aside span { display: block !important; }
+        #sidebar-toggle:checked ~ aside { width: 288px !important; }
+      `}} />
     </div>
   );
 };

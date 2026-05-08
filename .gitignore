@@ -8,3 +8,4 @@
 Final/ai-health-system/.env
 Final/ai-health-system/server/.env
 /Final/ai-health-system/client_old/node_modules
+/Final/temp-frontend/client_old/node_modules

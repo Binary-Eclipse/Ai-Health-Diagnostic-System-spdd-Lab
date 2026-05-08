@@ -2,10 +2,15 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { MongoClient, ObjectId } from "mongodb";
 
-const client = new MongoClient(process.env.AUTH_DB_URI);
+let client;
 
 async function getDb() {
-  await client.connect();
+  if (!client) {
+    // Provide a fallback for build-time evaluation
+    const uri = process.env.AUTH_DB_URI || "mongodb://localhost:27017/Auth_db";
+    client = new MongoClient(uri);
+    await client.connect();
+  }
   return client.db("Auth_db");
 }
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 
 const Foot = () => {
     return (
@@ -12,11 +13,11 @@ const Foot = () => {
     Join thousands of users who trust MediScan AI for accurate health diagnostics
   </p>
 
-  <button className="bg-white  px-6 py-3 rounded-lg font-medium 
+  <Link href="/Dash" className="bg-white  px-6 py-3 rounded-lg font-medium 
                      hover:bg-gray-100 transition duration-300 inline-flex items-center gap-2 text-green-600">
     Start Your Diagnosis Now
     <span>→</span>
-  </button>
+  </Link>
 </section>
 
 <footer className="bg-[#0B2A44] text-white py-16 px-6">
