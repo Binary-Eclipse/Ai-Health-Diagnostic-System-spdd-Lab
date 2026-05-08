@@ -60,7 +60,7 @@ const Sidebar = ({ children }) => {
           <div className="hidden lg:flex items-center gap-3">
             <Image src={logo} alt="Logo" width={36} height={36} />
             <h1 className="text-2xl font-bold whitespace-nowrap">
-              <span>MediScan</span><span className="text-green-400">AI</span>
+              <Link href="/"><span>MediScan</span><span className="text-green-400">AI</span></Link>
             </h1>
           </div>
 
