@@ -40,9 +40,9 @@ const Header = () => {
             </div>
 
             <div className="hidden lg:flex items-center gap-6">
-              <a className="text-lg hover:text-green-500 cursor-pointer">Features</a>
-              <a className="text-lg hover:text-green-500 cursor-pointer">How it works</a>
-              <a className="text-lg hover:text-green-500 cursor-pointer">Diagnostics</a>
+              <Link href="/#features" className="text-lg hover:text-green-500 cursor-pointer">Features</Link>
+              <Link href="/#how-it-works" className="text-lg hover:text-green-500 cursor-pointer">How it works</Link>
+              <Link href="/#diagnostics" className="text-lg hover:text-green-500 cursor-pointer">Diagnostics</Link>
 
              <Link 
   href="Dash" 
@@ -60,9 +60,9 @@ const Header = () => {
 
           <ul className="menu w-72 min-h-full bg-white text-black p-4 space-y-2">
             <span className="text-green-500 text-2xl mb-4 block">Logo</span>
-            <li><a className="hover:bg-gray-100 rounded-lg">Features</a></li>
-            <li><a className="hover:bg-gray-100 rounded-lg">How it works</a></li>
-            <li><a className="hover:bg-gray-100 rounded-lg">Diagnostics</a></li>
+            <li><Link href="/#features" className="hover:bg-gray-100 rounded-lg">Features</Link></li>
+            <li><Link href="/#how-it-works" className="hover:bg-gray-100 rounded-lg">How it works</Link></li>
+            <li><Link href="/#diagnostics" className="hover:bg-gray-100 rounded-lg">Diagnostics</Link></li>
 
             <Link href="Dash" className="btn btn-success text-white font-semibold mt-4 gap-2">
               <Play className="w-4 h-4" />

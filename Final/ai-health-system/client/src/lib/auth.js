@@ -13,8 +13,7 @@ export const auth = betterAuth({
   }, 
 
   database: mongodbAdapter(db, {
-    // Optional: if you don't provide a client, database transactions won't be enabled.
-    client
+    // Disabled transactions by not providing the client, to avoid "Transaction numbers are only allowed on a replica set member" error.
   }),
 });
 

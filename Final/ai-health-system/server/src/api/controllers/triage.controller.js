@@ -16,18 +16,29 @@ exports.processTriage = async (req, res) => {
         const context = await retrieveMedicalContext(symptoms);
 
         // 2. Perform Gemini Reasoning
-        const assessment = await performTriageReasoning(symptoms, context, cnnResults);
+        const rawAssessment = await performTriageReasoning(symptoms, context, cnnResults);
 
-        // 3. Extract Triage Level (Mock logic for determining numeric status)
+        // 3. Extract Triage Level (Parse JSON)
         let level = "Stable";
-        if (assessment.toLowerCase().includes("emergency")) level = "Emergency";
-        else if (assessment.toLowerCase().includes("urgent")) level = "Urgent";
+        let assessmentText = rawAssessment;
+        try {
+            // Clean markdown code blocks if present
+            const cleanJson = rawAssessment.replace(/```json\n?|\n?```/g, '').trim();
+            const parsed = JSON.parse(cleanJson);
+            if (parsed.triageLevel) level = parsed.triageLevel;
+            if (parsed.assessment) assessmentText = parsed.assessment;
+        } catch (e) {
+            console.error("Failed to parse Gemini JSON:", e);
+            // Fallback logic
+            if (rawAssessment.toLowerCase().includes("emergency")) level = "Emergency";
+            else if (rawAssessment.toLowerCase().includes("urgent")) level = "Urgent";
+        }
 
         res.json({
             status: "success",
             data: {
                 triage_level: level,
-                assessment: assessment,
+                assessment: assessmentText,
                 cnn_analysis: cnnResults
             }
         });

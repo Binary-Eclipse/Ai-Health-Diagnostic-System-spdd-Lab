@@ -7,6 +7,11 @@ const SymptomInput = ({ value, onChange }) => {
   const [isListening, setIsListening] = useState(false);
   const [lang, setLang] = useState('bn-BD');
   const recognitionRef = useRef(null);
+  const valueRef = useRef(value);
+
+  useEffect(() => {
+    valueRef.current = value;
+  }, [value]);
 
   useEffect(() => {
     return () => {
@@ -32,11 +37,13 @@ const SymptomInput = ({ value, onChange }) => {
     const recognition = new SpeechRecognition();
     recognition.lang = lang;
     recognition.interimResults = false;
-    recognition.continuous = false;
+    recognition.continuous = true;
 
     recognition.onresult = (event) => {
-      const transcript = event.results[0][0].transcript;
-      onChange(value ? value + ' ' + transcript : transcript);
+      const current = event.resultIndex;
+      const transcript = event.results[current][0].transcript;
+      const currentValue = valueRef.current;
+      onChange(currentValue ? currentValue + ' ' + transcript : transcript);
     };
 
     recognition.onerror = (event) => {

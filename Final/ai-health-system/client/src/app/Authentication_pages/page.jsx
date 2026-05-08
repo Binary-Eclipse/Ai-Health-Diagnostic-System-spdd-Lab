@@ -54,13 +54,13 @@ export default function AuthPage() {
             {!isLogin && (
               <div className="space-y-1">
                 <label className="text-xs font-semibold text-slate-500 uppercase ml-1">Full Name</label>
-                <input type="text" name="name" placeholder="Enter Your Name" required className="w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-[#19bf82]/20 focus:border-[#19bf82] transition-all" />
+                <input type="text" name="name" placeholder="Enter Your Name" required className="w-full px-4 py-3.5 bg-slate-50 text-slate-900 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-[#19bf82]/20 focus:border-[#19bf82] transition-all" />
               </div>
             )}
             
             <div className="space-y-1">
               <label className="text-xs font-semibold text-slate-500 uppercase ml-1">Email Address</label>
-              <input type="email" name="email" placeholder="email@.com" required className="w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-[#19bf82]/20 focus:border-[#19bf82] transition-all" />
+              <input type="email" name="email" placeholder="email@.com" required className="w-full px-4 py-3.5 bg-slate-50 text-slate-900 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-[#19bf82]/20 focus:border-[#19bf82] transition-all" />
             </div>
 
             <div className="space-y-1">
@@ -126,7 +126,7 @@ function PasswordInput({ name, showPassword, setShowPassword }) {
         name={name} 
         placeholder="••••••••" 
         required 
-        className="w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-[#19bf82]/20 focus:border-[#19bf82] transition-all" 
+        className="w-full px-4 py-3.5 bg-slate-50 text-slate-900 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-[#19bf82]/20 focus:border-[#19bf82] transition-all" 
       />
       <button 
         type="button" 

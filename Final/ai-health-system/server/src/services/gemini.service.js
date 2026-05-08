@@ -17,11 +17,16 @@ async function performTriageReasoning(symptoms, context, cnnResults) {
 
     Task:
     1. Analyze the symptoms and X-ray findings.
-    2. Classify the case as "Stable", "Urgent", or "Emergency".
+    2. Classify the case STRICTLY as "Stable", "Urgent", or "Emergency".
     3. Provide reasoning in both English and Bengali.
     4. If "Emergency", list immediate first-aid steps.
 
     Important: Always include a medical disclaimer.
+    You must output ONLY a valid JSON object in exactly this format:
+    {
+      "triageLevel": "Stable" | "Urgent" | "Emergency",
+      "assessment": "Your full reasoning and disclaimer here..."
+    }
     `;
 
     const result = await model.generateContent(prompt);

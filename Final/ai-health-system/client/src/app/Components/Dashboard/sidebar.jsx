@@ -31,7 +31,7 @@ const Sidebar = ({ children }) => {
 
       {/* --- SIDEBAR --- */}
       <aside className="
-        fixed inset-y-0 left-0 z-50 bg-[#0a2540] text-white flex flex-col 
+        fixed inset-y-0 left-0 z-50 bg-[#0a2540] text-white flex flex-col h-[100dvh]
         transition-all duration-300 ease-in-out
         w-16 peer-checked:w-72 
         lg:w-80 lg:static lg:translate-x-0
