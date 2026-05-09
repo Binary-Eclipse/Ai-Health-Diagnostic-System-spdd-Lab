@@ -1,0 +1,66 @@
+[
+  {
+    "type": "Chest X-Ray",
+    "date": "2026-03-07",
+    "diagnosis": "Normal - No Abnormalities",
+    "confidence": 95,
+    "status": "Completed",
+    "actions": "View"
+  },
+  {
+    "type": "Blood Test ",
+    "date": "2026-03-05",
+    "diagnosis": "Slight Anemia Detected",
+    "confidence": 88,
+    "status": "Completed",
+    "actions": "View"
+  },
+  {
+    "type": "CT Scan - Abdominal",
+    "date": "2026-03-01",
+    "diagnosis": "Normal",
+    "confidence": 92,
+    "status": "Completed",
+    "actions": "View"
+  },
+  {
+    "type": "MRI - Brain",
+    "date": "2026-02-28",
+    "diagnosis": "Normal Brain Structure",
+    "confidence": 97,
+    "status": "Completed",
+    "actions": "View"
+  },
+  {
+    "type": "Blood Test - Lipid Profile",
+    "date": "2026-02-25",
+    "diagnosis": "Borderline High Cholesterol",
+    "confidence": 90,
+    "status": "Completed",
+    "actions": "View"
+  },
+  {
+    "type": "X-Ray - Knee Joint",
+    "date": "2026-02-20",
+    "diagnosis": "Minor Arthritis",
+    "confidence": 85,
+    "status": "Completed",
+    "actions": "View"
+  },
+  {
+    "type": "ECG - Heart Monitor",
+    "date": "2026-02-15",
+    "diagnosis": "Normal Heart Rhythm",
+    "confidence": 96,
+    "status": "Completed",
+    "actions": "View"
+  },
+  {
+    "type": "Blood Test - Diabetes Panel",
+    "date": "2026-02-10",
+    "diagnosis": "Pre-diabetic Range",
+    "confidence": 89,
+    "status": "Completed",
+    "actions": "View"
+  }
+]

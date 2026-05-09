@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Upload Scan / Report",
+    "description": "Upload your medical scans, X-rays, blood reports, or enter your symptoms through our secure platform."
+   
+  },
+  {
+    "title": "AI Analysis",
+    "description": "Our advanced AI algorithms analyze your data using deep learning models trained on millions of medical cases."
+    
+  },
+  {
+    "title": "Get Diagnosis",
+    "description": "Receive instant, comprehensive diagnostic insights with confidence scores and recommended next steps."
+  
+  }
+]

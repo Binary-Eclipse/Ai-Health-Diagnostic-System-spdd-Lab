@@ -11,29 +11,27 @@
 This guide outlines the optimal step-by-step deployment process to host the project for a live university presentation using entirely free tiers.
 
 ## Hosting Architecture
-- **Frontend (React)**: Vercel *(Free, never sleeps, lightning fast).*
+- **Frontend (Next.js)**: Vercel *(Free, never sleeps, lightning fast).*
 - **Backend (Node.js)**: Railway *(Free, 500MB is plenty of RAM for a standard Node.js server, rarely sleeps).*
 - **Database (PostgreSQL)**: Railway Postgres *(Supports pgvector).*
+- **Database (MongoDB)**: MongoDB Atlas *(For Frontend Auth & History).*
 - **AI Service (Python)**: Hugging Face Spaces *(Free, huge RAM limit, **sleeps after inactivity**).*
 
 ---
 
-## Step 1: Deploy the Database & Backend (Railway)
+## Step 1: Deploy the Databases
 
+### A. PostgreSQL (Railway)
 1. Create an account at [Railway.app](https://railway.app).
 2. Create a new Project and select **Add a Database** -> **Add PostgreSQL**.
-3. Once the database is provisioned, click it, go to the **Connect** tab, and copy your `DATABASE_URL`.
-4. Click **New** -> **GitHub Repo** and select your project repository.
-5. In the settings for this new service:
-   - Set the **Root Directory** to `Final/ai-health-system/server`.
-   - Under **Variables**, add:
-     - `DATABASE_URL`: *(paste from step 3)*
-     - `GEMINI_API_KEY`: *(paste your Google AI Studio key)*
-     - `AI_SERVICE_URL`: *(leave blank for now)*
-6. Under **Settings** -> **Deploy**:
-   - Build Command: `npm install && npx prisma generate`
-   - Start Command: `npx prisma migrate deploy && npm start`
-7. Under **Settings** -> **Networking**, click **Generate Domain**. Copy this URL (e.g., `https://your-backend.up.railway.app`).
+3. Once provisioned, copy the `DATABASE_URL` from the **Connect** tab.
+
+### B. MongoDB (Atlas)
+1. Create a free account at [MongoDB Atlas](https://www.mongodb.com/cloud/atlas).
+2. Create a new Cluster (Free Shared Tier).
+3. Under **Database Access**, create a user and password.
+4. Under **Network Access**, allow access from anywhere (`0.0.0.0/0`).
+5. Click **Connect** -> **Drivers** and copy your Connection String.
 
 ---
 
@@ -47,24 +45,42 @@ This guide outlines the optimal step-by-step deployment process to host the proj
    - Space SDK: **Docker** -> **Blank**
    - Space Hardware: Free (2 vCPU, 16GB RAM)
    - Privacy: Public (recommended for demo purposes)
-4. You can clone the space and push your files from `Final/ai-health-system/ai-service`, or simply drag and drop them using the web interface. Ensure you include `Dockerfile`, `requirements.txt`, `app/`, and `models/`.
-5. Hugging Face will automatically begin building the Docker image. Wait until the status says **Running**.
-6. Click the three dots menu (top right) -> **Embed this Space** to find the Direct URL (e.g., `https://username-ai-health.hf.space`). Copy this URL.
-7. Go back to your Railway Backend project, go to **Variables**, and set `AI_SERVICE_URL` to this Hugging Face URL. Railway will automatically redeploy.
+4. Upload the contents of the `Final/ai-service` directory (Dockerfile, requirements.txt, app/, models/).
+5. Wait until the status says **Running**.
+6. Click the three dots menu (top right) -> **Embed this Space** to find the **Direct URL** (e.g., `https://username-ai-health.hf.space`). Copy this URL.
 
 ---
 
-## Step 3: Deploy the Frontend (Vercel)
+## Step 3: Deploy the Backend (Railway)
 
-1. Open `Final/ai-health-system/client/src/services/api.js` in your code editor.
-2. Update the `baseURL` to point to your Railway domain (e.g., `https://your-backend.up.railway.app/api`). Push this change to GitHub.
-3. Create an account at [Vercel.com](https://vercel.com).
-4. Click **Add New** -> **Project**.
-5. Import your GitHub repository.
-6. Under **Root Directory**, click Edit and select `Final/ai-health-system/client`.
-7. Framework Preset should be detected automatically (Create React App or Vite).
-8. Click **Deploy**.
-9. Once finished, visit the generated Vercel URL to test your live, fully-hosted application!
+1. In your Railway project, click **New** -> **GitHub Repo** and select your project repository.
+2. In the settings for this new service:
+   - Set the **Root Directory** to `Final/server`.
+   - Under **Variables**, add:
+     - `DATABASE_URL`: *(paste from Step 1A)*
+     - `GEMINI_API_KEY`: *(your Google AI Studio key)*
+     - `AI_SERVICE_URL`: *(paste Direct URL from Step 2)*
+3. Under **Settings** -> **Deploy**:
+   - Build Command: `npm install && npx prisma generate`
+   - Start Command: `npx prisma migrate deploy && npm start`
+4. Under **Settings** -> **Networking**, click **Generate Domain**. Copy this URL (e.g., `https://your-backend.up.railway.app`).
+
+---
+
+## Step 4: Deploy the Frontend (Vercel)
+
+1. Create an account at [Vercel.com](https://vercel.com).
+2. Click **Add New** -> **Project** and import your GitHub repository.
+3. In the configuration:
+   - **Root Directory**: `Final/client`
+   - **Framework Preset**: Next.js
+   - **Environment Variables**:
+     - `AUTH_DB_URI`: *(paste your MongoDB Connection String from Step 1B)*
+     - `BETTER_AUTH_SECRET`: *(a random 32-character hex string)*
+     - `BETTER_AUTH_URL`: *(your Vercel URL, e.g., `https://your-app.vercel.app`)*
+     - `NEXT_PUBLIC_AI_API_URL`: *(your Railway Backend URL from Step 3 + `/api`)*
+4. Click **Deploy**.
+5. Once finished, visit your live site!
 
 ---
 

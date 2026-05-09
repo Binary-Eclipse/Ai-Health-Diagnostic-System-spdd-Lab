@@ -1,0 +1,18 @@
+[
+  {
+    "title": "X-ray Analysis",
+    "description": "Detect fractures, pneumonia, and other conditions"
+  },
+  {
+    "title": "Blood Report Analysis",
+    "description": "Analyze CBC, lipid profiles, and more"
+  },
+  {
+    "title": "Symptom Checker",
+    "description": "AI-powered symptom analysis and diagnosis"
+  },
+  {
+    "title": "Prescription Suggestions",
+    "description": "Get medication recommendations based on diagnosis"
+  }
+]
