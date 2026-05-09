@@ -63,11 +63,185 @@ MediScan AI is a state-of-the-art, multi-modal AI health triage system specifica
    - **AI Microservice**: http://localhost:8000
 
 ## 📂 Project Structure
-- `/client`: Next.js Frontend.
-- `/server`: Node.js Backend Orchestrator.
-- `/ai-service`: Python FastAPI CNN service.
-- `/data`: Medical protocols and RAG knowledge base.
-- `/Documentation`: Technical guides and development logs.
+```text
+├── .env
+├── .env.md
+├── DATA_COLLECTION_GUIDE.md
+├── DEVELOPMENT_LOG.md
+├── FRONTEND_MIGRATION_PLAN.md
+├── HOSTING_PLAN.md
+├── PROJECT_GUIDE.md
+├── README.md
+├── ai-health-system-run-guide.md
+├── ai-service
+│   ├── Dockerfile
+│   ├── app
+│   │   ├── main.py
+│   │   └── processors
+│   │       └── cnn_inference.py
+│   └── requirements.txt
+├── client
+│   ├── .dockerignore
+│   ├── .env.example
+│   ├── .env.local
+│   ├── .gitignore
+│   ├── Dockerfile
+│   ├── README.md
+│   ├── eslint.config.mjs
+│   ├── jsconfig.json
+│   ├── next.config.mjs
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── postcss.config.mjs
+│   ├── public
+│   │   ├── file.svg
+│   │   ├── globe.svg
+│   │   ├── next.svg
+│   │   ├── vercel.svg
+│   │   └── window.svg
+│   └── src
+│       ├── app
+│       │   ├── (DashOption)
+│       │   │   ├── Dash
+│       │   │   │   └── page.jsx
+│       │   │   ├── Diagnose
+│       │   │   │   └── page.jsx
+│       │   │   ├── MedicalReport
+│       │   │   │   └── page.jsx
+│       │   │   ├── Profile
+│       │   │   │   └── page.jsx
+│       │   │   ├── SymptomScan
+│       │   │   │   └── page.jsx
+│       │   │   ├── UploadScan
+│       │   │   │   └── page.jsx
+│       │   │   ├── layout.js
+│       │   │   └── loading.js
+│       │   ├── Authentication_pages
+│       │   │   └── page.jsx
+│       │   ├── Components
+│       │   │   ├── Dashboard
+│       │   │   │   ├── Barchart.jsx
+│       │   │   │   ├── Cards.jsx
+│       │   │   │   ├── Graph.jsx
+│       │   │   │   ├── Recentscan.jsx
+│       │   │   │   ├── Score.jsx
+│       │   │   │   └── sidebar.jsx
+│       │   │   ├── Diagnose
+│       │   │   │   ├── SymptomInput.jsx
+│       │   │   │   ├── TriageDisplay.jsx
+│       │   │   │   └── XrayUpload.jsx
+│       │   │   └── Home
+│       │   │       ├── Footer
+│       │   │       │   └── Foot.jsx
+│       │   │       ├── Header
+│       │   │       │   └── Header.jsx
+│       │   │       └── Main
+│       │   │           ├── Card_sec_1.jsx
+│       │   │           ├── Card_sec_2.jsx
+│       │   │           └── Card_sec_3.jsx
+│       │   ├── api
+│       │   │   ├── auth
+│       │   │   │   └── [...all]
+│       │   │   │       └── route.js
+│       │   │   └── history
+│       │   │       └── route.js
+│       │   ├── db
+│       │   │   ├── dashboard.json
+│       │   │   ├── main_c_1.json
+│       │   │   ├── main_c_2.json
+│       │   │   ├── main_c_3.json
+│       │   │   └── recentscan.json
+│       │   ├── error.js
+│       │   ├── globals.css
+│       │   ├── layout.js
+│       │   ├── loading.js
+│       │   ├── not-found.js
+│       │   └── page.js
+│       ├── assets
+│       │   ├── banner.jpg
+│       │   ├── hero_img.jpg
+│       │   └── logo.png
+│       ├── lib
+│       │   ├── auth-client.js
+│       │   ├── auth.js
+│       │   ├── loaddata.js
+│       │   └── useTriage.js
+│       └── middleware.js
+├── data
+│   ├── local_pharmacy_data.csv
+│   └── medical_protocols
+│       ├── acne_protocol.md
+│       ├── aids_protocol.md
+│       ├── alcoholic_hepatitis_protocol.md
+│       ├── allergy_protocol.md
+│       ├── ari_pneumonia_protocol.md
+│       ├── arthritis_protocol.md
+│       ├── bronchial_asthma_protocol.md
+│       ├── cervical_spondylosis_protocol.md
+│       ├── chicken_pox_protocol.md
+│       ├── chronic_cholestasis_protocol.md
+│       ├── common_cold_protocol.md
+│       ├── dengue_protocol.md
+│       ├── diabetes_protocol.md
+│       ├── diarrhoea_cholera_protocol.md
+│       ├── dimorphic_hemmorhoidspiles_protocol.md
+│       ├── drug_reaction_protocol.md
+│       ├── fungal_infection_protocol.md
+│       ├── gastroenteritis_protocol.md
+│       ├── gerd_protocol.md
+│       ├── heart_attack_protocol.md
+│       ├── hepatitis_a_protocol.md
+│       ├── hepatitis_b_protocol.md
+│       ├── hepatitis_c_protocol.md
+│       ├── hepatitis_d_protocol.md
+│       ├── hepatitis_e_protocol.md
+│       ├── hypertension_protocol.md
+│       ├── hyperthyroidism_protocol.md
+│       ├── hypoglycemia_protocol.md
+│       ├── hypothyroidism_protocol.md
+│       ├── impetigo_protocol.md
+│       ├── jaundice_protocol.md
+│       ├── malaria_protocol.md
+│       ├── migraine_protocol.md
+│       ├── osteoarthristis_protocol.md
+│       ├── paralysis_brain_hemorrhage_protocol.md
+│       ├── peptic_ulcer_diseae_protocol.md
+│       ├── pneumonia_protocol.md
+│       ├── psoriasis_protocol.md
+│       ├── tuberculosis_protocol.md
+│       ├── typhoid_protocol.md
+│       ├── urinary_tract_infection_protocol.md
+│       ├── varicose_veins_protocol.md
+│       └── vertigo_paroymsal_positional_vertigo_protocol.md
+├── docker-compose.yml
+├── package-lock.json
+├── prompt_summary_1_to_11.md
+├── seed.js
+└── server
+    ├── .dockerignore
+    ├── .env
+    ├── .env.example
+    ├── Dockerfile
+    ├── package-lock.json
+    ├── package.json
+    ├── prisma
+    │   ├── migrations
+    │   │   ├── 20260502012611_init
+    │   │   │   └── migration.sql
+    │   │   └── migration_lock.toml
+    │   └── schema.prisma
+    └── src
+        ├── api
+        │   ├── controllers
+        │   │   └── triage.controller.js
+        │   └── routes
+        │       └── triage.routes.js
+        ├── index.js
+        └── services
+            ├── aiBridge.service.js
+            ├── gemini.service.js
+            └── rag.service.js
+```
 
 ## 📄 License
 This project is licensed under the **MIT License**.

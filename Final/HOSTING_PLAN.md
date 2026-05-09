@@ -15,7 +15,7 @@ This guide outlines the optimal step-by-step deployment process to host the proj
 - **Backend (Node.js)**: Railway *(Free, 500MB is plenty of RAM for a standard Node.js server, rarely sleeps).*
 - **Database (PostgreSQL)**: Railway Postgres *(Supports pgvector).*
 - **Database (MongoDB)**: MongoDB Atlas *(For Frontend Auth & History).*
-- **AI Service (Python)**: Hugging Face Spaces *(Free, huge RAM limit, **sleeps after inactivity**).*
+- **AI Service (Python)**: Render *(Free Web Service, supports Docker/Python, **sleeps after inactivity**).* *(Note: You do not need to host the Gemini API itself, as it is hosted by Google. You only need to host this FastAPI microservice to run your CNN models and handle AI routing).*
 
 ---
 
@@ -35,19 +35,20 @@ This guide outlines the optimal step-by-step deployment process to host the proj
 
 ---
 
-## Step 2: Deploy the AI Service (Hugging Face Spaces)
+## Step 2: Deploy the AI Service (Render)
 
-1. Create an account at [Hugging Face](https://huggingface.co).
-2. Click your profile and select **New Space**.
-3. Settings:
-   - Space Name: `ai-health-diagnostic`
-   - License: `MIT`
-   - Space SDK: **Docker** -> **Blank**
-   - Space Hardware: Free (2 vCPU, 16GB RAM)
-   - Privacy: Public (recommended for demo purposes)
-4. Upload the contents of the `Final/ai-service` directory (Dockerfile, requirements.txt, app/, models/).
-5. Wait until the status says **Running**.
-6. Click the three dots menu (top right) -> **Embed this Space** to find the **Direct URL** (e.g., `https://username-ai-health.hf.space`). Copy this URL.
+*(Note: Since you are using the Gemini API, you don't need to host a Large Language Model yourself. This step is only for hosting your Python FastAPI microservice that runs the ResNet-50 CNN model).*
+
+1. Create an account at [Render.com](https://render.com).
+2. Click **New** -> **Web Service** and connect your GitHub repository.
+3. In the setup:
+   - Name: `ai-health-diagnostic-service`
+   - Root Directory: `Final/ai-service`
+   - Environment: `Docker`
+   - Instance Type: Free
+4. Click **Create Web Service**.
+5. Wait until the status says **Live**.
+6. Copy the deployed URL (e.g., `https://ai-health-diagnostic-service.onrender.com`).
 
 ---
 
@@ -86,11 +87,9 @@ This guide outlines the optimal step-by-step deployment process to host the proj
 
 ## 🚨 The Presentation Day Checklist
 
-Because Hugging Face provides 16GB of RAM for free, they put your AI Service to sleep if it hasn't been used in ~48 hours.
+Because free tiers on Render and Railway put services to sleep after a period of inactivity to save resources, they may take 30-60 seconds to wake up upon the first request.
 
 **Do this 10 minutes before you present:**
-1. [ ] Log into Hugging Face and navigate to your Space.
-2. [ ] If the screen says "Space is Sleeping", click the button to **Restart this Space**.
-3. [ ] Wait 2-5 minutes for the status to change to **Running**.
-4. [ ] Open your Vercel Frontend link and run a quick test diagnostic (upload an X-ray) to ensure the AI service is fully awake.
-5. [ ] You are now ready to present with zero delays!
+1. [ ] Open your Vercel Frontend link and run a quick test diagnostic (upload an X-ray) to ensure the AI service and Node.js backend are fully awake.
+2. [ ] (Optional) Log into Render and Railway to manually check that your Web Services are "Live".
+3. [ ] You are now ready to present with zero delays!
