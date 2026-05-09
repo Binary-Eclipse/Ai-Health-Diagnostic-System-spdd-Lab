@@ -7,8 +7,11 @@ const client = new MongoClient(uri);
 const db = client.db("Auth_db");
 
 export const auth = betterAuth({
-   
-     emailAndPassword: { 
+  trustedOrigins: [
+    "https://*.app.github.dev",
+    process.env.BETTER_AUTH_URL
+  ].filter(Boolean), // Filter out undefined values
+  emailAndPassword: { 
     enabled: true, 
   }, 
 
