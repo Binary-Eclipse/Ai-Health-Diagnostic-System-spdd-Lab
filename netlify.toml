@@ -1,0 +1,13 @@
+[build]
+  # The directory where the source code is located
+  base = "Front-End/Joy/code"
+  
+  # The command to build the application
+  command = "npm run build"
+  
+  # The directory that contains the build output
+  publish = "dist"
+
+[build.environment]
+  VITE_BASE_PATH = "/"
+
