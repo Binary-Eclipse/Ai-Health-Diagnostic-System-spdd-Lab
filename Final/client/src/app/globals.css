@@ -25,3 +25,29 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@media print {
+  /* Hide sidebar, top navigation, and print buttons when generating PDF */
+  aside, nav, header, .hide-on-print, .peer-checked\:block, #sidebar-toggle {
+    display: none !important;
+  }
+  
+  /* Make main content expand full width */
+  main, .flex-1, .w-full {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  
+  /* Ensure backgrounds and shadows look good in PDF */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  body {
+    background-color: white !important;
+    color: black !important;
+  }
+}

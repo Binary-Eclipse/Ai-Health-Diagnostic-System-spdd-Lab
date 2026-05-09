@@ -32,7 +32,7 @@ const Foot = () => {
 </section>
         
       </div>
-      <p className="text-white/70 text-sm">
+      <p className="text-slate-400 text-sm">
         Advanced AI-powered health diagnostic platform for instant medical insights.
       </p>
     </div>
@@ -40,7 +40,7 @@ const Foot = () => {
     {/* Product */}
     <div>
       <h3 className="font-semibold mb-4">Product</h3>
-      <ul className="space-y-2 text-white/70">
+      <ul className="space-y-2 text-slate-400">
         <li>Features</li>
         <li>Diagnostics</li>
         <li>Pricing</li>
@@ -50,8 +50,12 @@ const Foot = () => {
     {/* Company */}
     <div>
       <h3 className="font-semibold mb-4">Company</h3>
-      <ul className="space-y-2 text-white/70">
-        <li>About</li>
+      <ul className="space-y-2 text-slate-400">
+        <li>
+          <Link href="https://github.com/Binary-Eclipse/Ai-Health-Diagnostic-System-spdd-Lab" target="_blank" className="text-white font-bold hover:text-green-400 transition">
+            About
+          </Link>
+        </li>
         <li>Blog</li>
         <li>Careers</li>
       </ul>
@@ -60,7 +64,7 @@ const Foot = () => {
     {/* Legal */}
     <div>
       <h3 className="font-semibold mb-4">Legal</h3>
-      <ul className="space-y-2 text-white/70">
+      <ul className="space-y-2 text-slate-400">
         <li>Privacy</li>
         <li>Terms</li>
         <li>HIPAA Compliance</li>

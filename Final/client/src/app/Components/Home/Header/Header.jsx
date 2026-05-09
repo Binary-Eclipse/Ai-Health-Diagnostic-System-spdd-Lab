@@ -16,7 +16,7 @@ const Header = () => {
 
         {/* Navbar */}
         <div className="drawer-content flex flex-col bg-transparent text-black">
-          <div className="navbar w-full bg-white shadow-md px-4 sm:px-6 lg:px-10 py-2">
+          <div className="navbar w-full bg-white/90 backdrop-blur-md shadow-md px-4 sm:px-6 lg:px-10 py-2 fixed top-0 z-50">
             
             {/* Mobile menu button */}
             <div className="flex-none lg:hidden">
@@ -73,7 +73,7 @@ const Header = () => {
       </div>
 
 
-      <div className="hero bg-gray-100 text-black min-h-full py-16">
+      <div className="hero bg-gray-100 text-black min-h-full py-16 pt-24">
         <div className="hero-content flex flex-col lg:flex-row-reverse justify-around w-full max-w-none p-0 gap-12 px-4 sm:px-6 lg:px-20 text-center lg:text-left">
           
           <Image

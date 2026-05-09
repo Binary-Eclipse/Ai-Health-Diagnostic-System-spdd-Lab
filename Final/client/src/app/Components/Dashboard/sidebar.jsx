@@ -2,7 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { authClient } from '@/lib/auth-client';
 import { 
   Stethoscope,
   ClipboardMinus, 
@@ -16,6 +17,16 @@ import logo from '../../../assets/logo.png';
 
 const Sidebar = ({ children }) => {
   const pathname = usePathname();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    try {
+      await authClient.signOut();
+      router.push('/');
+    } catch (e) {
+      console.error(e);
+    }
+  };
 
   const navItems = [
     { name: 'Dashboard', path: '/Dash', icon: <Grid2X2 size={20} /> },
@@ -96,7 +107,10 @@ const Sidebar = ({ children }) => {
         {/* Logout */}
         <div className="p-2 lg:p-4 mt-auto">
           <hr className="border-gray-700/50 mb-4" />
-          <button className="flex items-center gap-4 w-full px-3 py-3 rounded-xl text-gray-400 hover:bg-red-500/10 hover:text-red-500 transition-all">
+          <button 
+            onClick={handleLogout}
+            className="flex items-center gap-4 w-full px-3 py-3 rounded-xl text-gray-400 hover:bg-red-500/10 hover:text-red-500 transition-all"
+          >
             <LogOut size={20} className="flex-shrink-0" />
             <span className="font-medium whitespace-nowrap lg:block hidden peer-checked:block">
               Logout

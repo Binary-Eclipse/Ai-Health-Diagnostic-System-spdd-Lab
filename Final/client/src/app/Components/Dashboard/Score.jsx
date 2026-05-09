@@ -1,3 +1,4 @@
+"use client";
 
 import { Download } from 'lucide-react';
 import React from 'react';
@@ -11,7 +12,7 @@ const Score = () => {
                     <h1 className='font-bold text-3xl'>Your AI Health Score</h1>
                     <p className='font-bold text-5xl'>92/100</p>
                     <p className='font-semibold text-xl'>Your health score is excellent! Keep maintaining your current lifestyle and schedule regular checkups.</p>
-                   <button className="btn btn-soft text-xl bg-white text-black border-0 rounded-2xl">Get Report <Download></Download></button>
+                    <button onClick={() => window.print()} className="btn btn-soft text-xl bg-white text-black border-0 rounded-2xl hide-on-print">Get Report <Download></Download></button>
                 </div>
 
 <div className='grid grid-cols-2 m-auto gap-5'>

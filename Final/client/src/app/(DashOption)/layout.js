@@ -4,7 +4,7 @@ import Sidebar from "../Components/Dashboard/sidebar";
 
 export default function DashboardLayout({ children }) {
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex h-[100dvh] bg-gray-50 overflow-hidden">
 
    
       <Sidebar />
