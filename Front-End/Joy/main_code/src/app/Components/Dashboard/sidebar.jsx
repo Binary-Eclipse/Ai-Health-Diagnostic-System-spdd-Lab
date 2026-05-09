@@ -26,7 +26,6 @@ const Sidebar = ({ children }) => {
     { name: 'Upload Scan', path: '/UploadScan', icon: <Upload size={20} /> },
     { name: 'Symptom Scan', path: '/SymptomScan', icon: <Stethoscope size={20} /> },
     { name: 'Medical Reports', path: '/MedicalReport', icon: <ClipboardMinus size={20} /> },
-    { name: 'AI Insights', path: '/ai-insights', icon: <BrainCircuit size={20} /> },
     { name: 'Profile', path: '/Profile', icon: <UserRoundPen size={20} /> },
   ];
 
@@ -102,12 +101,12 @@ const Sidebar = ({ children }) => {
         {/* Logout */}
         <div className="p-2 lg:p-4 mt-auto">
           <hr className="border-gray-700/50 mb-4" />
-          <button className="flex items-center gap-4 w-full px-3 py-3 rounded-xl text-gray-400 hover:bg-red-500/10 hover:text-red-500 transition-all">
+          <Link href="/" className="flex items-center gap-4 w-full px-3 py-3 rounded-xl text-gray-400 hover:bg-red-500/10 hover:text-red-500 transition-all">
             <LogOut size={20} className="flex-shrink-0" />
             <span className="font-medium whitespace-nowrap lg:block hidden peer-checked:block">
               Logout
             </span>
-          </button>
+          </Link>
         </div>
       </aside>
 
