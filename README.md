@@ -1,4 +1,10 @@
-> demo readme
+Project README: [link](https://github.com/Binary-Eclipse/Ai-Health-Diagnostic-System-spdd-Lab/tree/main/Final)
+
+<br>
+<br>
+<br>
+<br>
+<br>
  
 ### # initial instructions for team mates
 - fork it
