@@ -8,7 +8,7 @@ The primary objective of MediScan AI is to provide fast, affordable, and accurat
 - Support rural and underserved areas with limited access to specialists.
 - Reduce hospital overload by filtering and classifying basic and non-urgent cases early.
 
-### 2. Uses Tools
+### 2. Used Tools
 **Frontend:**
 - Next.js 15 (React 19)
 - Tailwind CSS v4 & daisyUI v5
