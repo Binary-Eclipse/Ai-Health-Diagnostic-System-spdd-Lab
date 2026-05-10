@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import React from 'react';
 import Graph from '../../Components/Dashboard/Graph';
 import Cards from '../../Components/Dashboard/Cards';
