@@ -1,0 +1,54 @@
+services:
+  # 1. AI Service (Python FastAPI)
+  - type: web
+    name: ai-health-diagnostic-service
+    env: docker
+    dockerContext: Final/ai-service
+    plan: free
+    region: oregon
+
+  # 2. Orchestrator Backend (Express)
+  - type: web
+    name: ai-health-backend
+    env: docker
+    dockerContext: Final/server
+    plan: free
+    region: oregon
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false # Set this in Render Dashboard after deployment
+      - key: DATABASE_URL
+        sync: false # External Postgres URL (e.g., from Railway)
+      - key: AI_SERVICE_URL
+        fromService:
+          name: ai-health-diagnostic-service
+          type: web
+          property: host
+
+  # 3. Frontend (Next.js)
+  - type: web
+    name: ai-health-frontend
+    env: docker
+    dockerContext: Final/client
+    plan: free
+    region: oregon
+    envVars:
+      - key: BETTER_AUTH_SECRET
+        generateValue: true
+      - key: AUTH_DB_URI
+        sync: false # Use MongoDB Atlas Connection String
+      - key: BETTER_AUTH_URL
+        fromService:
+          name: ai-health-frontend
+          type: web
+          property: host
+      - key: NEXT_PUBLIC_APP_URL
+        fromService:
+          name: ai-health-frontend
+          type: web
+          property: host
+      - key: NEXT_PUBLIC_AI_API_URL
+        fromService:
+          name: ai-health-backend
+          type: web
+          property: host
