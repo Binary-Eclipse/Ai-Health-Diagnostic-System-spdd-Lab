@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { authClient } from '@/lib/auth-client';
 import { useRouter } from 'next/navigation';
 import heroimg from "../../../../assets/hero_img.jpg";
+import logo from "../../../../assets/logo.png";
+
 
 const Header = () => {
   const { data: session, isPending } = authClient.useSession();
@@ -43,7 +45,14 @@ const Header = () => {
             </div>
 
             <div className="flex-1 text-2xl font-bold text-black text-center lg:text-left">
-              <span className="text-[#14b8a6]">Logo</span> MediScan AI
+            <div className='flex items-center gap-2'>
+                <Image
+                alt="Logo"
+              src={logo}
+              width="40"
+              height="40">
+                </Image> MediScan AI
+            </div>
             </div>
 
             <div className="hidden lg:flex items-center gap-6">
