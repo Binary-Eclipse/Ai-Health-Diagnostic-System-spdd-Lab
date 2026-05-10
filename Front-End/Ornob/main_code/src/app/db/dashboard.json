@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Total Reports",
+    "value": 24,
+    "change": "12% this month",
+    "icon": "https://cdn-icons-png.flaticon.com/512/14360/14360508.png"
+  },
+  {
+    "title": "AI Diagnoses",
+    "value": 18,
+    "change": "8% this month",
+    "icon": "https://cdn-icons-png.flaticon.com/512/9745/9745728.png"
+  },
+  {
+    "title": "Health Score",
+    "value": 92,
+    "change": "+5 points",
+    "icon": "https://cdn-icons-png.flaticon.com/512/3004/3004458.png"
+  },
+  {
+    "title": "Avg Confidence",
+    "value": "94%",
+    "change": "+2% increase",
+    "icon": "https://cdn-icons-png.flaticon.com/512/11073/11073397.png"
+  }
+]
