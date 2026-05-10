@@ -34,10 +34,11 @@ This document covers:
 
 | Component | Technology | Purpose | Port | Docker Image |
 |---|---|---|---|---|
-| **client** | React.js + Tailwind CSS | User-facing frontend UI | 3000 | node:18-alpine |
+| **client** | Next.js 15 + Tailwind CSS v4 | User-facing frontend UI | 3000 | node:18-alpine |
 | **server** | Node.js + Express + Prisma | Orchestrator / backend API | 5000 | node:18-alpine |
-| **ai-service** | Python + FastAPI + PyTorch | CNN X-ray inference | 8000 | python:3.9-slim |
-| **db** | PostgreSQL + pgvector | Database + vector store | 5432 | ankane/pgvector |
+| **ai-service** | Python + FastAPI + ONNX | CNN X-ray inference | 8000 | python:3.9-slim |
+| **db** | PostgreSQL + pgvector | Primary database + vector store | 5432 | ankane/pgvector |
+| **mongo** | MongoDB 6.0 | Authentication & History store | 27017 | mongo:latest |
 
 ### Software Prerequisites
 
@@ -68,17 +69,19 @@ cd "b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab/Final/ai-health-system"
 
 ### Step 2 — Set up environment variables
 
-Create a file called `.env` in the `ai-health-system/` root directory:
+Create a file called `.env` in the **`Final/`** root directory:
 
 ```env
+# Backend Settings
 GEMINI_API_KEY="your_gemini_api_key_here"
-```
+DATABASE_URL="postgresql://user:password@db:5432/health_db"
+AI_SERVICE_URL="http://ai-service:8000"
 
-Create a second `.env` file inside `server/`:
-
-```env
-GEMINI_API_KEY="your_gemini_api_key_here"
-DATABASE_URL="postgresql://user:password@localhost:5432/health_db"
+# Frontend Settings
+AUTH_DB_URI="mongodb://mongo:27017/Auth_db"
+BETTER_AUTH_SECRET="any_random_32_char_string"
+BETTER_AUTH_URL="http://localhost:3000"
+NEXT_PUBLIC_AI_API_URL="http://localhost:5000/api"
 ```
 
 > ⚠️ **Never commit `.env` files to Git.** They are already listed in `.gitignore`.
@@ -87,31 +90,19 @@ DATABASE_URL="postgresql://user:password@localhost:5432/health_db"
 
 Open **Docker Desktop** and wait for the whale icon in the system tray to show "Docker Desktop is running".
 
-### Step 4 — Start the database first
+### Step 4 — Build and start all services
 
 ```bash
-# From inside Final/ai-health-system/
-docker-compose up -d db
+# From inside Final/
+docker-compose up -d --build
 ```
-
-Wait ~10 seconds for PostgreSQL to initialize.
 
 ### Step 5 — Run database migrations
 
-```bash
-cd server
-npm install
-npx prisma migrate dev --name init
-cd ..
-```
-
-This creates all the database tables from the Prisma schema.
-
-### Step 6 — Build and start all services
+Once the containers are up, you need to initialize the PostgreSQL schema:
 
 ```bash
-# From inside Final/ai-health-system/
-docker-compose up -d --build
+docker-compose exec server npx prisma migrate deploy
 ```
 
 > ⏱️ The first build will take 5–15 minutes because it downloads Python ML libraries (~2.5 GB for the AI service). Subsequent builds are fast (cached layers).
@@ -128,6 +119,7 @@ ai-health-system-client-1      Up   0.0.0.0:3000->3000/tcp
 ai-health-system-server-1      Up   0.0.0.0:5000->5000/tcp
 ai-health-system-ai-service-1  Up   0.0.0.0:8000->8000/tcp
 ai-health-system-db-1          Up   0.0.0.0:5432->5432/tcp
+ai-health-system-mongo-1       Up   0.0.0.0:27017->27017/tcp
 ```
 
 ### Step 8 — Access the application
@@ -311,21 +303,21 @@ sudo certbot --nginx -d yourdomain.com
 ```
 
 #### Update client API URL for production
-In `client/src/services/api.js`, change:
-```js
-// Development
-baseURL: 'http://localhost:5000/api'
+The frontend manages the backend URL via environment variables. In production, you should set this in your hosting provider's dashboard (e.g., Vercel).
 
-// Production
-baseURL: 'https://yourdomain.com/api'
+**File**: `Final/client/.env.local` (Local) or Vercel Dashboard
+```env
+# Development
+NEXT_PUBLIC_AI_API_URL=http://localhost:5000/api
+
+# Production
+NEXT_PUBLIC_AI_API_URL=https://your-backend-domain.com/api
 ```
 
-Or use an environment variable:
+The application consumes this in `src/lib/useTriage.js`:
 ```js
-baseURL: process.env.REACT_APP_API_URL || 'http://localhost:5000/api'
+const API_URL = process.env.NEXT_PUBLIC_AI_API_URL || 'http://localhost:5000/api';
 ```
-
-And set `REACT_APP_API_URL=https://yourdomain.com/api` in your hosting provider's dashboard.
 
 ---
 

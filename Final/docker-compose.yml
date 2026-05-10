@@ -1,0 +1,51 @@
+
+services:
+  db:
+    image: ankane/pgvector:latest
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: health_db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  server:
+    build: ./server
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: postgresql://user:password@db:5432/health_db
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      AI_SERVICE_URL: http://ai-service:8000
+    depends_on:
+      - db
+
+  ai-service:
+    build: ./ai-service
+    ports:
+      - "8000:8000"
+
+  mongo:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  client:
+    build: ./client
+    ports:
+      - "3000:3000"
+    environment:
+      - AUTH_DB_URI=mongodb://mongo:27017/Auth_db
+      - BETTER_AUTH_SECRET=super-secret-development-key-1234
+      - BETTER_AUTH_URL=http://localhost:3000
+    depends_on:
+      - server
+      - mongo
+
+volumes:
+  postgres_data:
+  mongo_data:
