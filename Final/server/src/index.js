@@ -11,7 +11,7 @@ const PORT = process.env.PORT || 5000;
 // Allow requests from the frontend origin (set CORS_ORIGIN in Railway Variables)
 const allowedOrigins = process.env.CORS_ORIGIN
   ? process.env.CORS_ORIGIN.split(',').map(o => o.trim())
-  : ['http://localhost:3000'];
+  : ['http://localhost:3000', 'https://mediscan-weld.vercel.app', 'https://mediscan-6oxkiudn3-b1trangers-projects.vercel.app/'];
 
 app.use(helmet());
 app.use(cors({
@@ -29,9 +29,9 @@ app.use(express.json());
 app.use('/api/triage', triageRoutes);
 
 app.get('/health', (req, res) => {
-    res.json({ status: 'Orchestrator Backend Running' });
+  res.json({ status: 'Orchestrator Backend Running' });
 });
 
 app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });
