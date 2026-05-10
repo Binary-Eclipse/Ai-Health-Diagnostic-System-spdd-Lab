@@ -1,10 +1,11 @@
+
+
+import ProfilePage from '@/app/Components/Profile/ProfilePage';
 import React from 'react';
 
 const page = () => {
     return (
-        <div>
-         Profile
-        </div>
+    <ProfilePage></ProfilePage>
     );
 };
 
