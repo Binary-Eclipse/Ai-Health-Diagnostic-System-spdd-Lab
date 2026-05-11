@@ -14,7 +14,7 @@ Project README: [link](https://github.com/Binary-Eclipse/Ai-Health-Diagnostic-Sy
 
 ### # related repo
 - parent [link](https://github.com/Binary-Eclipse/Ai-Health-Diagnostic-System-spdd-Lab)
-- fork/b1tranger [link](https://github.com/b1tranger/b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab) | live: https://4-bytes-spdd.netlify.app/ (React)
+- fork/b1tranger [link](https://github.com/b1tranger/b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab) | live: https://4-bytes-spdd.netlify.app/ (React) | https://mediscan-weld.vercel.app/
 - fork/Joy [link](https://github.com/joygoswaminiloy2023-droid/Ai-Health-Diagnostic-System-spdd-Lab) | live: https://mediscanlive.netlify.app/ (React)
 - fork/Ornob [link](https://github.com/ORNOB-083/ornob.Ai-Health-Diagnostic-System-spdd-Lab#)
 
