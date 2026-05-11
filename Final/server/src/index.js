@@ -8,20 +8,32 @@ const triageRoutes = require('./api/routes/triage.routes');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Allow requests from the frontend origin (set CORS_ORIGIN in Railway Variables)
-const allowedOrigins = process.env.CORS_ORIGIN
-  ? process.env.CORS_ORIGIN.split(',').map(o => o.trim())
-  : ['http://localhost:3000', 'https://mediscan-weld.vercel.app'];
+// Allow requests from the frontend origin
+const allowedOrigins = [
+  'http://localhost:3000',
+  'https://mediscan-weld.vercel.app'
+];
 
-app.use(helmet());
+if (process.env.CORS_ORIGIN) {
+  allowedOrigins.push(...process.env.CORS_ORIGIN.split(',').map(o => o.trim()));
+}
+
+app.use(helmet({
+  crossOriginResourcePolicy: false, // Required for cross-origin images/requests
+}));
+
 app.use(cors({
   origin: (origin, callback) => {
-    // Allow requests with no origin (e.g. mobile apps, curl, Postman)
-    if (!origin) return callback(null, true);
-    if (allowedOrigins.includes(origin)) return callback(null, true);
-    callback(new Error(`CORS policy: origin ${origin} not allowed`));
+    if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.vercel.app')) {
+      callback(null, true);
+    } else {
+      console.warn(`Blocked by CORS: ${origin}`);
+      callback(new Error(`CORS policy: origin ${origin} not allowed`));
+    }
   },
   credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 }));
 app.use(express.json());
 
@@ -32,6 +44,6 @@ app.get('/health', (req, res) => {
   res.json({ status: 'Orchestrator Backend Running' });
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`Server running on port ${PORT}`);
 });

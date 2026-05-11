@@ -1,0 +1,28 @@
+For a RAG-based (Retrieval-Augmented Generation) diagnostic platform, the AI needs descriptive, natural language inputs that contain specific "tokens" or keywords it can use to query your knowledge base (e.g., medical journals or local health guidelines).
+
+In the context of Bangladesh, common mild-to-moderate ailments often include seasonal flu, water-borne infections, and mosquito-borne illnesses.
+
+---
+
+### Sample Patient Inputs for AI Processing
+
+| Input No. | Symptom Description (Patient Voice) | Primary Indicators for RAG |
+| --- | --- | --- |
+| **01** | "I have had a runny nose and a mild fever of **$100^{\circ}F$** for the last two days. My throat feels scratchy, and I am sneezing a lot. I feel tired, but I don't have any severe body aches or difficulty breathing." | Common Cold / Seasonal Allergic Rhinitis |
+| **02** | "Since yesterday evening, I’ve been experiencing sharp abdominal cramps and have gone to the bathroom four times. I feel nauseous and vomited once after eating some street food. I also feel slightly dehydrated." | Gastroenteritis / Food Poisoning |
+| **03** | "I have a sudden high fever and a very intense headache, specifically behind my eyes. My joints and muscles hurt quite a bit, almost like my bones are breaking. I also noticed a few small red rashes on my arms today." | Early-stage Dengue Fever |
+| **04** | "I’ve been feeling a low-grade fever that seems to increase slightly every evening. I have lost my appetite completely and feel a general sense of weakness. My stomach feels heavy and bloated most of the time." | Enteric Fever (Typhoid) |
+| **05** | "I spent several hours outdoors in the heat today. Now I feel extremely dizzy, have a throbbing headache, and my skin feels very hot and dry. I am feeling very thirsty and slightly confused." | Heat Exhaustion / Dehydration |
+
+---
+
+### Implementation Note for RAG Integration
+
+Since you are building this for a **Design Lab** project, remember that your RAG pipeline's effectiveness depends on how the "Retriever" identifies these symptoms.
+
+* **Pre-processing:** You may want to implement a step that extracts entities (e.g., "$101^{\circ}F$", "abdominal cramps") before querying your vector database.
+* **Local Context:** Ensure your RAG data includes localized information, such as the current "Dengue Season" trends in Dhaka or common water-borne pathogens prevalent in the region during the monsoon.
+
+> **Disclaimer:** *This data is for software development and simulation purposes only. AI-based health platforms should always include a clear disclaimer that they are not a substitute for professional medical advice, diagnosis, or treatment.*
+
+Would you like these inputs formatted as a JSON dataset to test your RAG pipeline's ingestion script?

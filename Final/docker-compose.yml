@@ -19,6 +19,7 @@ services:
       DATABASE_URL: postgresql://user:password@db:5432/health_db
       GEMINI_API_KEY: ${GEMINI_API_KEY}
       AI_SERVICE_URL: http://ai-service:8000
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
     depends_on:
       - db
 
@@ -40,8 +41,10 @@ services:
       - "3000:3000"
     environment:
       - AUTH_DB_URI=mongodb://mongo:27017/Auth_db
-      - BETTER_AUTH_SECRET=super-secret-development-key-1234
-      - BETTER_AUTH_URL=http://localhost:3000
+      - BETTER_AUTH_SECRET=${BETTER_AUTH_SECRET:-super-secret-development-key-1234}
+      - BETTER_AUTH_URL=${BETTER_AUTH_URL:-http://localhost:3000}
+      - NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+      - NEXT_PUBLIC_AI_API_URL=${NEXT_PUBLIC_AI_API_URL:-http://localhost:5000/api}
     depends_on:
       - server
       - mongo

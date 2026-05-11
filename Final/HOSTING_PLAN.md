@@ -35,20 +35,20 @@ This guide outlines the optimal step-by-step deployment process to host the proj
 
 ---
 
-## Step 2: Deploy the AI Service (Render)
+## Step 2: Deploy to Render (Automated)
 
-*(Note: Since you are using the Gemini API, you don't need to host a Large Language Model yourself. This step is only for hosting your Python FastAPI microservice that runs the ResNet-50 CNN model).*
+Instead of manual setup, we use the `render.yaml` Blueprint to ensure all Docker services communicate correctly and environment variables are mapped automatically.
 
 1. Create an account at [Render.com](https://render.com).
-2. Click **New** -> **Web Service** and connect your GitHub repository.
-3. In the setup:
-   - Name: `ai-health-diagnostic-service`
-   - Root Directory: `Final/ai-service`
-   - Environment: `Docker`
-   - Instance Type: Free
-4. Click **Create Web Service**.
-5. Wait until the status says **Live**.
-6. Copy the deployed URL (e.g., `https://ai-health-diagnostic-service.onrender.com`).
+2. Click **Blueprints** (in the top navigation) -> **New Blueprint Instance**.
+3. Connect your GitHub repository.
+4. Render will detect the `render.yaml` file and show you the services to be created (`frontend`, `backend`, `ai-service`).
+5. **Configuration during setup:**
+   - It will ask you for values like `GEMINI_API_KEY`, `DATABASE_URL`, and `AUTH_DB_URI`.
+   - Paste the values you prepared in **Step 1**.
+6. Click **Deploy**.
+7. Render will automatically handle the "Port Forwarding" and "URL mapping" between your Docker containers, solving the 502 and CORS issues.
+
 
 ---
 
@@ -93,3 +93,24 @@ Because free tiers on Render and Railway put services to sleep after a period of
 1. [ ] Open your Vercel Frontend link and run a quick test diagnostic (upload an X-ray) to ensure the AI service and Node.js backend are fully awake.
 2. [ ] (Optional) Log into Render and Railway to manually check that your Web Services are "Live".
 3. [ ] You are now ready to present with zero delays!
+
+
+
+---
+
+<!-- Archive
+
+## Step 2: Deploy the AI Service (Render)
+
+*(Note: Since you are using the Gemini API, you don't need to host a Large Language Model yourself. This step is only for hosting your Python FastAPI microservice that runs the ResNet-50 CNN model).*
+
+1. Create an account at [Render.com](https://render.com).
+2. Click **New** -> **Web Service** and connect your GitHub repository.
+3. In the setup:
+   - Name: `ai-health-diagnostic-service`
+   - Root Directory: `Final/ai-service`
+   - Environment: `Docker`
+   - Instance Type: Free
+4. Click **Create Web Service**.
+5. Wait until the status says **Live**.
+6. Copy the deployed URL (e.g., `https://ai-health-diagnostic-service.onrender.com`). -->

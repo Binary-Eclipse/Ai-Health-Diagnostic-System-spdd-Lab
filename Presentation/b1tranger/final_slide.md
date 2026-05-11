@@ -15,7 +15,7 @@
 ---
 
 # Slide 3: Implemented Features
-- **Multi-Modal Input:** Text, English voice, Bangla voice(Future Implementaion), X-rays.
+- **Multi-Modal Input:** Text, Bengali voice, Chest X-rays.
 - **AI Triage System:** Stable, Urgent, or Emergency classification.
 - **RAG-Grounded Reasoning:** Uses Bangladesh Medical Protocols.
 - **CNN Image Diagnostics:** High-precision scan analysis.
@@ -41,11 +41,11 @@
 ---
 
 # Slide 6: Future Implementation
-- **Smart Chat System:** We will make symptom input easy using simple chat in Bangla & English.
-- **Advanced Health Analysis:** We aim to support different medical reports (X-ray, MRI, CT scan) step by step.
-- **Low-Internet Support:** Our system will work even in poor network areas for basic health checking.
-- **Smart Device Connection:** We plan to connect with wearable devices to track health (heart rate, oxygen, etc.).
-- **Emergency Support:** We are committed to adding an alert system to help users in urgent situations.
+- **Conversational AI:** Advanced NLP chat-based input.
+- **Broader Medical Imaging:** Support for MRIs, CT scans, etc.
+- **Offline Mode:** Basic triage in low-internet areas.
+- **Wearable Integration:** Real-time health metrics (Heart rate, SpO2).
+- **Emergency Alert System:** Automated SOS dispatch.
 
 ---
 
