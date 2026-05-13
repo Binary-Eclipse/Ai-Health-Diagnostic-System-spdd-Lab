@@ -1,0 +1,135 @@
+[
+  {
+    "id": 1,
+    "name": "Common Cold",
+    "risk": "Low Risk",
+    "riskColor": "emerald",
+    "description": "A viral infection of the nose and throat (upper respiratory tract). Very common in children.",
+    "probability": 78,
+    "matchingSymptoms": ["Fever", "Sore Throat", "Runny Nose", "Cough", "Fatigue"],
+    "recommendations": [
+      "Get plenty of rest",
+      "Stay hydrated",
+      "Use over-the-counter cold medications",
+      "Symptoms should improve within 7-10 days"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Viral Fever / Viral Pharyngitis",
+    "risk": "Low Risk",
+    "riskColor": "emerald",
+    "description": "Fever and sore throat caused by a common virus. Usually self-limiting.",
+    "probability": 72,
+    "matchingSymptoms": ["Fever", "Sore Throat", "Fatigue", "Muscle Ache", "Headache"],
+    "recommendations": [
+      "Monitor temperature regularly",
+      "Take paracetamol/ibuprofen for fever and pain",
+      "Rest and drink plenty of fluids",
+      "Consult doctor if fever lasts >3 days"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Strep Throat (Group A Streptococcus)",
+    "risk": "Moderate Risk",
+    "riskColor": "amber",
+    "description": "Bacterial infection causing sore throat and fever. Common in school-age children.",
+    "probability": 55,
+    "matchingSymptoms": ["Fever", "Sore Throat", "Headache", "Loss of Appetite"],
+    "recommendations": [
+      "See a doctor for throat swab and possible antibiotics",
+      "Rest and stay hydrated",
+      "Use pain relief for sore throat",
+      "Avoid spreading to others"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Influenza (Flu)",
+    "risk": "Moderate Risk",
+    "riskColor": "amber",
+    "description": "Seasonal flu virus causing sudden fever, sore throat, and body aches.",
+    "probability": 48,
+    "matchingSymptoms": ["Fever", "Sore Throat", "Cough", "Fatigue", "Muscle Ache", "Headache"],
+    "recommendations": [
+      "Rest at home",
+      "Antiviral medication if prescribed early",
+      "Stay hydrated and use fever reducers",
+      "Seek medical help if breathing difficulty occurs"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Tonsillitis",
+    "risk": "Low-Moderate Risk",
+    "riskColor": "amber",
+    "description": "Inflammation of the tonsils, often due to viral or bacterial infection.",
+    "probability": 42,
+    "matchingSymptoms": ["Fever", "Sore Throat", "Fatigue", "Headache"],
+    "recommendations": [
+      "Warm salt water gargles",
+      "Pain relief medication",
+      "Soft foods and plenty of fluids",
+      "See doctor if swallowing is very difficult"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Infectious Mononucleosis (Mono)",
+    "risk": "Moderate Risk",
+    "riskColor": "amber",
+    "description": "Caused by Epstein-Barr virus. Common in adolescents but can occur in children.",
+    "probability": 28,
+    "matchingSymptoms": ["Fever", "Sore Throat", "Fatigue", "Headache", "Loss of Appetite"],
+    "recommendations": [
+      "Plenty of rest (fatigue can last weeks)",
+      "Avoid contact sports due to spleen risk",
+      "Hydration and pain relief",
+      "Blood test recommended for confirmation"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "COVID-19",
+    "risk": "Low-Moderate Risk",
+    "riskColor": "amber",
+    "description": "SARS-CoV-2 infection. Can present with fever and sore throat.",
+    "probability": 35,
+    "matchingSymptoms": ["Fever", "Sore Throat", "Cough", "Fatigue", "Loss of Appetite"],
+    "recommendations": [
+      "Take a COVID test",
+      "Isolate if positive",
+      "Monitor oxygen levels if shortness of breath develops",
+      "Follow local health guidelines"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Allergic Rhinitis + Viral Infection",
+    "risk": "Low Risk",
+    "riskColor": "emerald",
+    "description": "Combination of allergies and a mild viral illness.",
+    "probability": 25,
+    "matchingSymptoms": ["Sore Throat", "Runny Nose", "Cough", "Fatigue"],
+    "recommendations": [
+      "Antihistamines for allergies",
+      "Nasal saline rinse",
+      "Rest and hydration"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Tension Headache with Mild Infection",
+    "risk": "Low Risk",
+    "riskColor": "emerald",
+    "description": "Stress-related headache combined with early signs of viral illness.",
+    "probability": 22,
+    "matchingSymptoms": ["Headache", "Fatigue", "Muscle Ache", "Sore Throat"],
+    "recommendations": [
+      "Practice stress management",
+      "Maintain good posture",
+      "Warm compress and hydration"
+    ]
+  }
+]
