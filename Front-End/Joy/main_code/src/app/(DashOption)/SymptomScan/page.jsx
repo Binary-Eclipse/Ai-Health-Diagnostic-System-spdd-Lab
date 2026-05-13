@@ -176,7 +176,7 @@ const SymptomScan = () => {
   const severityPct = ((severity - 1) / 9) * 100;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
+    <div className="min-h-screen">
       <div className="mx-1 px-2 sm:px-6 lg:px-0 py-8">
 
         <div className="mb-8">

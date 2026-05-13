@@ -81,7 +81,7 @@ const MedicalUploadPage = () => {
     const canAnalyze = Boolean(uploadedFile && !isUploading && selectedScan);
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
+        <div className="min-h-screen">
             <div className="w-full max-w-[95%] mx-auto px-2 sm:px-4 lg:px-2 py-8">
 
                 <div className="mb-8">
@@ -216,7 +216,7 @@ const MedicalUploadPage = () => {
                             </button>
 
                             {(!selectedScan || !uploadedFile) && (
-                                <p className="text-xs text-slate-400 text-center mt-2">
+                                <p className="text-xs text-red-400 text-center mt-2">
                                     {!selectedScan
                                         ? "Please select a scan type to continue"
                                         : "Please upload a file to continue"}
