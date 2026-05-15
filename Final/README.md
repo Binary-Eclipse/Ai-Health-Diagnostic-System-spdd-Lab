@@ -51,6 +51,13 @@ MediScan AI is a state-of-the-art, multi-modal AI health triage system specifica
    docker-compose up --build
    ```
 
+   to see progress:
+
+   ```bash
+   docker-compose build --progress=plain
+   docker-compose up
+   ```
+
    *To stop previous instances and restart with new changes, run:*
    ```bash
    docker-compose down
