@@ -4,14 +4,14 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { 
-  BrainCircuit, 
-  ClipboardMinus, 
-  Grid2X2, 
-  LogOut, 
-  Menu, 
-  Stethoscope, 
-  Upload, 
+import {
+  BrainCircuit,
+  ClipboardMinus,
+  Grid2X2,
+  LogOut,
+  Menu,
+  Stethoscope,
+  Upload,
   UserRoundPen,
   X,
   ArrowLeft // Added for the back button
@@ -27,9 +27,9 @@ const Sidebar = ({ children }) => {
 
   const handleLogout = async () => {
     try {
-      await authClient.signOut(); 
+      await authClient.signOut();
       router.push("Authentication_pages");
-      router.refresh(); 
+      router.refresh();
     } catch (err) {
       console.error("Logout failed:", err);
     }
@@ -37,9 +37,11 @@ const Sidebar = ({ children }) => {
 
   const navItems = [
     { name: 'Dashboard', path: '/Dash', icon: <Grid2X2 size={20} /> },
+    { name: 'Upload Scan', path: '/UploadScan', icon: <Upload size={20} /> },
     { name: 'Symptom Scan', path: '/SymptomScan', icon: <Stethoscope size={20} /> },
     { name: 'Medical Reports', path: '/MedicalReport', icon: <ClipboardMinus size={20} /> },
     { name: 'Profile', path: '/Profile', icon: <UserRoundPen size={20} /> },
+
   ];
 
   return (
@@ -53,7 +55,7 @@ const Sidebar = ({ children }) => {
         w-16 peer-checked:w-72 
         lg:w-80 lg:static lg:translate-x-0
       ">
-        
+
         <div className="flex items-center p-4 lg:p-6 h-20">
           <label htmlFor="sidebar-toggle" className="lg:hidden cursor-pointer text-gray-400 hover:text-white">
             <div className="peer-checked:hidden">
@@ -69,8 +71,8 @@ const Sidebar = ({ children }) => {
           </div>
 
           <div className="hidden peer-checked:flex lg:hidden items-center gap-3 ml-4">
-             <Image src={logo} alt="Logo" width={30} height={30} />
-             <span className="font-bold whitespace-nowrap">MediScanAI</span>
+            <Image src={logo} alt="Logo" width={30} height={30} />
+            <span className="font-bold whitespace-nowrap">MediScanAI</span>
           </div>
         </div>
 
@@ -97,11 +99,10 @@ const Sidebar = ({ children }) => {
               <Link
                 key={item.path}
                 href={item.path}
-                className={`flex items-center gap-4 px-3 py-3 rounded-xl transition-all duration-200 group ${
-                  isActive 
-                    ? "bg-green-600 text-white shadow-lg" 
-                    : "text-gray-400 hover:bg-[#0b344a] hover:text-white"
-                }`}
+                className={`flex items-center gap-4 px-3 py-3 rounded-xl transition-all duration-200 group ${isActive
+                  ? "bg-green-600 text-white shadow-lg"
+                  : "text-gray-400 hover:bg-[#0b344a] hover:text-white"
+                  }`}
               >
                 <span className={`flex-shrink-0 ${isActive ? "text-white" : "group-hover:text-white"}`}>
                   {item.icon}
@@ -127,8 +128,8 @@ const Sidebar = ({ children }) => {
         </div>
       </aside>
 
-      <label 
-        htmlFor="sidebar-toggle" 
+      <label
+        htmlFor="sidebar-toggle"
         className="fixed inset-0 bg-black/40 z-40 hidden peer-checked:block lg:hidden transition-opacity"
       />
 
