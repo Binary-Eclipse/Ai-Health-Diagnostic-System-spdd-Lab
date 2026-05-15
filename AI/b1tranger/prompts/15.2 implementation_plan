@@ -1,0 +1,157 @@
+# Frontend Merge: Joy's main_code → Final/client
+
+Merge Joy's polished frontend pages into the Final/client codebase, replacing placeholder/stub pages with Joy's rich UI while preserving all backend integration logic already in Final/client.
+
+## User Review Required
+
+> [!IMPORTANT]
+> **The "Diagnose" page (all-in-one AI triage) will be removed.** Its backend logic (`useTriage.js`, `SymptomInput.jsx`, `XrayUpload.jsx`, `TriageDisplay.jsx`) will be preserved and wired into Joy's split-page design — symptoms go through **SymptomScan**, file uploads through **UploadScan**, and results display in **MedicalReport**.
+
+> [!WARNING]
+> **Joy's SymptomScan page currently uses a local JSON file (`/db/symptom_analysis.json`) for mock analysis — NOT the real Gemini API.** I will rewire it to use the existing `useTriage` hook (which calls the Express backend → Gemini API) instead, so the AI diagnosis actually works end-to-end. This is a backend-affecting change — please confirm you're okay with this approach.
+
+> [!WARNING]
+> **Joy's MedicalReport page also uses a local JSON (`/db/medical_reports.json`) for mock data.** The Final/client version already fetches real history from `/api/history`. I will keep the Final/client's real data-fetching approach but use Joy's much richer UI layout (table view, detail view, stats cards). This preserves the working backend while upgrading the frontend.
+
+## Open Questions
+
+> [!IMPORTANT]
+> **SymptomScan → useTriage wiring:** Joy's SymptomScan collects structured data (age, gender, selected symptoms list, duration, severity). The existing `useTriage` hook sends a single freeform `symptoms` string. Should I:
+> - **(A)** Concatenate the structured fields into a descriptive string (e.g., "Patient: 25M. Symptoms: Fever, Headache. Duration: 1-3 days. Severity: 7/10") and pass it through the existing `useTriage` hook? **(Recommended — no backend changes needed)**
+> - **(B)** Modify the Express backend to accept structured JSON fields separately?
+
+> [!IMPORTANT]
+> **Profile page:** Joy's version has a much richer profile editor (avatar with banner, editable name, image URL, update via `authClient.updateUser`). The Final/client version is read-only but uses `useSession()` from `@/lib/auth-client`. Joy's version uses `authClient.useSession()` directly. I'll adapt Joy's UI to use the Final/client's auth pattern (`useSession` import). Please confirm this is fine.
+
+## Proposed Changes
+
+### Sidebar Navigation
+
+#### [MODIFY] [sidebar.jsx](file:///c:/Users/user/Documents/GitHub/b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab/Final/client/src/app/Components/Dashboard/sidebar.jsx)
+- Replace the current 4-item nav (`Dashboard`, `Diagnose`, `Medical Reports`, `Profile`) with Joy's 5-item nav (`Dashboard`, `Upload Scan`, `Symptom Scan`, `Medical Reports`, `Profile`)
+- Remove the `Diagnose` nav item (per user request to remove "AI Insight" — the Diagnose page is the equivalent all-in-one page)
+- Add Joy's "Back to Home" button with `ArrowLeft` icon
+- Add the `Upload` icon import for UploadScan
+- Keep Final/client's logout logic (`router.push('/')` vs Joy's `router.push("Authentication_pages")`)
+- Keep Final/client's `dangerouslySetInnerHTML` style pattern (vs Joy's `jsx global`)
+
+---
+
+### Dashboard Page
+
+#### [MODIFY] [Dash/page.jsx](file:///c:/Users/user/Documents/GitHub/b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab/Final/client/src/app/%28DashOption%29/Dash/page.jsx)
+- Change the "New Diagnosis" `<Link>` from `/Diagnose` to `/SymptomScan`
+- Keep ALL existing backend logic (`getRealHistory()`, MongoDB queries, dynamic stats calculation) — only change the link target
+
+---
+
+### SymptomScan Page (stub → full UI + real backend)
+
+#### [MODIFY] [SymptomScan/page.jsx](file:///c:/Users/user/Documents/GitHub/b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab/Final/client/src/app/%28DashOption%29/SymptomScan/page.jsx)
+- Replace the 11-line stub with Joy's full 457-line SymptomScan UI
+- **Rewire the analysis**: Remove the mock `fetch("/db/symptom_analysis.json")` and `setTimeout` logic
+- Instead, import and use `useTriage` from `@/lib/useTriage`
+- In `handleAnalyze`, concatenate the structured symptom data into a descriptive string and call `submitTriage(symptomString, null)` (no X-ray file from this page)
+- Display the triage result (assessment, triage_level) in the results section instead of the mock condition cards
+- Keep Joy's full UI: patient info form, symptom selector, severity slider, AI features sidebar, doctor warnings sidebar
+
+---
+
+### UploadScan Page (UI already matches, minor fix)
+
+#### [MODIFY] [UploadScan/page.jsx](file:///c:/Users/user/Documents/GitHub/b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab/Final/client/src/app/%28DashOption%29/UploadScan/page.jsx)
+- Already nearly identical between source and target
+- Wire the "Analyze Scan" button to actually call `useTriage(null, file)` to submit the X-ray via the backend, instead of `alert("Analysis started!")`
+- Show the CNN analysis result after submission
+
+---
+
+### MedicalReport Page (backend-connected → Joy's rich UI)
+
+#### [MODIFY] [MedicalReport/page.jsx](file:///c:/Users/user/Documents/GitHub/b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab/Final/client/src/app/%28DashOption%29/MedicalReport/page.jsx)
+- Replace the current 95-line simple card-list with Joy's 476-line rich UI (stat cards, searchable table, detail view with scan images, progress bars, risk indicators)
+- **Adapt data source**: Keep fetching from `/api/history` (real backend), but map the API response fields to match Joy's UI expectations (`scanType`, `aiDiagnosis`, `confidence`, `riskLevel`, `status`, etc.)
+- Joy's UI has `ListView` and `DetailView` components — both will be included
+
+---
+
+### Profile Page (simple → rich editor)
+
+#### [MODIFY] [Profile/page.jsx](file:///c:/Users/user/Documents/GitHub/b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab/Final/client/src/app/%28DashOption%29/Profile/page.jsx)
+- Replace the current read-only 82-line page with Joy's richer ProfilePage component
+- Adapt auth: Joy uses `authClient.useSession()` → change to `useSession()` from `@/lib/auth-client` (Final's pattern)
+- Keep Joy's avatar banner, editable name/email fields, profile image URL, save/reset buttons
+- Add the `ProfilePage.jsx` component file
+
+#### [NEW] [ProfilePage.jsx](file:///c:/Users/user/Documents/GitHub/b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab/Final/client/src/app/Components/Profile/ProfilePage.jsx)
+- Copy from Joy's source, adapted to use Final's auth pattern
+
+---
+
+### Remove Diagnose Page & Components
+
+#### [DELETE] [Diagnose/page.jsx](file:///c:/Users/user/Documents/GitHub/b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab/Final/client/src/app/%28DashOption%29/Diagnose/page.jsx)
+- Remove the all-in-one Diagnose page (replaced by separate SymptomScan + UploadScan pages)
+
+#### [KEEP] Diagnose Components (repurposed)
+- `Components/Diagnose/SymptomInput.jsx` — voice input component, may be reused
+- `Components/Diagnose/XrayUpload.jsx` — may be reused in UploadScan
+- `Components/Diagnose/TriageDisplay.jsx` — may be reused for result display
+- These files will be **kept but not actively imported** from the deleted Diagnose page
+
+---
+
+### Static Data Files
+
+#### [NEW] [public/db/symptom_analysis.json](file:///c:/Users/user/Documents/GitHub/b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab/Final/client/public/db/symptom_analysis.json)
+- Copy from Joy's source — needed as fallback reference data
+
+#### [NEW] [public/db/medical_reports.json](file:///c:/Users/user/Documents/GitHub/b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab/Final/client/public/db/medical_reports.json)
+- Copy from Joy's source — needed as fallback reference data
+
+---
+
+### Config & Dependencies
+
+#### [MODIFY] [next.config.mjs](file:///c:/Users/user/Documents/GitHub/b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab/Final/client/next.config.mjs)
+- Add wildcard remote image patterns from Joy's config (needed for `ui-avatars.com`, `placehold.co`, `flaticon.com`, etc.)
+- Keep `output: 'standalone'` (required for Docker)
+
+#### [NO CHANGE] package.json
+- Final/client already has all needed dependencies (`axios`, `recharts`, `lucide-react`, `mongodb`, `better-auth`, `framer-motion`)
+- Joy's extras (`react-hook-form`, `react-toastify`) are not used in the pages being merged
+
+---
+
+### Files NOT Modified (preserved as-is)
+
+| File | Reason |
+|------|--------|
+| `src/lib/useTriage.js` | Backend hook — kept intact, just imported from new locations |
+| `src/lib/auth.js` | Server-side auth — untouched |
+| `src/lib/auth-client.js` | Client-side auth — untouched |
+| `src/lib/loaddata.js` | Dashboard data loader — untouched |
+| `src/app/api/history/` | History API route — untouched |
+| `src/app/api/auth/` | Auth API route — untouched |
+| `src/proxy.js` | Server proxy — untouched |
+| `src/app/page.js` | Home/landing page — untouched |
+| `src/app/layout.js` | Root layout — untouched |
+| `src/app/Components/Home/` | Home page components — untouched |
+| `src/app/Components/Dashboard/` (except sidebar) | Cards, Graph, Score, Barchart, Recentscan — untouched |
+| `src/app/Authentication_pages/` | Auth pages — untouched |
+| `Dockerfile`, `.dockerignore` | Docker config — untouched |
+
+## Verification Plan
+
+### Automated Tests
+- Run `npm run build` inside `Final/client` to verify no import errors or build failures
+- Verify all routes resolve: `/Dash`, `/UploadScan`, `/SymptomScan`, `/MedicalReport`, `/Profile`
+
+### Manual Verification
+- Run `docker-compose up --build` from `Final/` and verify:
+  - Sidebar shows 5 items (no "Diagnose" or "AI Insight")
+  - Each page renders with Joy's UI
+  - SymptomScan → submits to real API → shows triage result
+  - UploadScan → submits X-ray → shows CNN analysis
+  - MedicalReport → fetches from `/api/history` → displays in rich table
+  - Profile → shows user data from auth session
