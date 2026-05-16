@@ -4,13 +4,17 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { authClient } from '@/lib/auth-client';
-import { 
+import {
+  BrainCircuit,
+  ClipboardMinus,
+  Grid2X2,
+  LogOut,
+  Menu,
   Stethoscope,
-  ClipboardMinus, 
-  Grid2X2, 
-  LogOut, 
-  Menu, 
+  Upload,
   UserRoundPen,
+  X,
+  ArrowLeft
 } from 'lucide-react';
 import Image from 'next/image';
 import logo from '../../../assets/logo.png';
@@ -30,7 +34,8 @@ const Sidebar = ({ children }) => {
 
   const navItems = [
     { name: 'Dashboard', path: '/Dash', icon: <Grid2X2 size={20} /> },
-    { name: 'Diagnose', path: '/Diagnose', icon: <Stethoscope size={20} /> },
+    { name: 'Upload Scan', path: '/UploadScan', icon: <Upload size={20} /> },
+    { name: 'Symptom Scan', path: '/SymptomScan', icon: <Stethoscope size={20} /> },
     { name: 'Medical Reports', path: '/MedicalReport', icon: <ClipboardMinus size={20} /> },
     { name: 'Profile', path: '/Profile', icon: <UserRoundPen size={20} /> },
   ];
@@ -48,7 +53,7 @@ const Sidebar = ({ children }) => {
         lg:w-80 lg:static lg:translate-x-0
       ">
         
-  
+
         <div className="flex items-center p-4 lg:p-6 h-20">
         
           <label htmlFor="sidebar-toggle" className="lg:hidden cursor-pointer text-gray-400 hover:text-white">
@@ -76,9 +81,22 @@ const Sidebar = ({ children }) => {
           </div>
         </div>
 
-        <hr className="border-gray-700/50 mx-4 mb-6" />
+        <hr className="border-gray-700/50 mx-4 mb-4" />
 
-       
+        {/* --- BACK TO HOME BUTTON --- */}
+        <div className="px-2 lg:px-4 mb-2">
+          <Link
+            href="/"
+            className="flex items-center gap-4 px-3 py-3 rounded-xl text-gray-400 hover:bg-[#0b344a] hover:text-white transition-all group"
+          >
+            <ArrowLeft size={20} className="flex-shrink-0" />
+            <span className="font-medium whitespace-nowrap lg:block hidden peer-checked:block">
+              Back to Home
+            </span>
+          </Link>
+        </div>
+
+        {/* --- NAVIGATION ITEMS --- */}
         <nav className="flex-1 px-2 lg:px-4 space-y-2 overflow-y-auto overflow-x-hidden">
           {navItems.map((item) => {
             const isActive = pathname === item.path;

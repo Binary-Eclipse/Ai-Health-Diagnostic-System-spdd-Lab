@@ -1,0 +1,407 @@
+[
+  {
+    "id": 1,
+    "date": "2026-03-07",
+    "scanType": "Chest X-Ray",
+    "aiDiagnosis": "Normal - No Abnormalities",
+    "confidence": 95,
+    "riskLevel": "Low",
+    "status": "Completed",
+    "patient": "John Doe",
+    "age": 42,
+    "scanImage": "https://images.unsplash.com/photo-1530497610245-94d3c16cda28",
+    "diagnosisDetail": "Normal - No Abnormalities Detected",
+    "possibleDiagnoses": [
+      {
+        "name": "Normal Chest X-Ray",
+        "risk": "None",
+        "description": "No significant abnormalities detected in the chest X-Ray. Lung fields are clear, heart size is normal, and bone structures appear intact.",
+        "probability": 95
+      },
+      {
+        "name": "Minor Calcification",
+        "risk": "Very Low",
+        "description": "Possible minor calcification in the costal cartilage, which is typically benign and age-related.",
+        "probability": 5
+      }
+    ],
+    "detectedParameters": [
+      { "name": "Lung Clarity", "status": "Normal", "value": 98 },
+      { "name": "Heart Size", "status": "Normal", "value": 95 },
+      { "name": "Bone Structure", "status": "Normal", "value": 97 }
+    ],
+    "suggestedNextSteps": [
+      "Continue regular annual health checkups",
+      "Maintain healthy lifestyle and exercise routine",
+      "No immediate medical intervention required",
+      "Schedule next screening in 12 months"
+    ],
+    "aiInsights": [
+      "Image quality: Excellent - High clarity and proper positioning",
+      "Analysis confidence: Very High (95%)",
+      "Comparison with normal ranges: All parameters within normal limits",
+      "Risk assessment: Low risk for respiratory or cardiovascular issues"
+    ],
+    "healthRisk": "Low"
+  },
+  {
+    "id": 2,
+    "date": "2026-03-05",
+    "scanType": "Blood Test - Complete Blood Count",
+    "aiDiagnosis": "Slight Anemia Detected",
+    "confidence": 88,
+    "riskLevel": "Low",
+    "status": "Completed",
+    "patient": "John Doe",
+    "age": 42,
+    "scanImage": "https://images.unsplash.com/photo-1579154204601-01588f351e67",
+    "diagnosisDetail": "Slight Anemia - Mild Iron Deficiency",
+    "possibleDiagnoses": [
+      {
+        "name": "Iron Deficiency Anemia",
+        "risk": "Low",
+        "description": "Mild iron deficiency anemia detected based on hemoglobin and hematocrit levels.",
+        "probability": 88
+      },
+      {
+        "name": "Vitamin B12 Deficiency",
+        "risk": "Very Low",
+        "description": "Minor possibility of B12 deficiency contributing to slightly low red blood cell count.",
+        "probability": 12
+      }
+    ],
+    "detectedParameters": [
+      { "name": "Hemoglobin", "status": "Low", "value": 72 },
+      { "name": "Hematocrit", "status": "Low", "value": 68 },
+      { "name": "White Blood Cells", "status": "Normal", "value": 92 }
+    ],
+    "suggestedNextSteps": [
+      "Increase iron-rich food intake (spinach, red meat, legumes)",
+      "Consider iron supplement after consulting doctor",
+      "Repeat blood test in 4-6 weeks",
+      "Consult hematologist if symptoms worsen"
+    ],
+    "aiInsights": [
+      "Hemoglobin level slightly below normal range",
+      "Analysis confidence: High (88%)",
+      "WBC count within normal limits — no infection detected",
+      "Risk assessment: Low risk, manageable with dietary changes"
+    ],
+    "healthRisk": "Low"
+  },
+  {
+    "id": 3,
+    "date": "2026-03-01",
+    "scanType": "CT Scan - Abdominal",
+    "aiDiagnosis": "Normal",
+    "confidence": 92,
+    "riskLevel": "Low",
+    "status": "Completed",
+    "patient": "John Doe",
+    "age": 42,
+    "scanImage": "https://images.unsplash.com/photo-1583912267550-d4bcddf0d4f2",
+    "diagnosisDetail": "Normal - No Abdominal Abnormalities",
+    "possibleDiagnoses": [
+      {
+        "name": "Normal Abdominal CT",
+        "risk": "None",
+        "description": "All abdominal organs appear normal in size, shape and density. No masses, lesions or fluid collections detected.",
+        "probability": 92
+      },
+      {
+        "name": "Mild Fatty Liver",
+        "risk": "Low",
+        "description": "Slight increase in liver density may suggest early-stage fatty liver.",
+        "probability": 8
+      }
+    ],
+    "detectedParameters": [
+      { "name": "Liver Density", "status": "Normal", "value": 90 },
+      { "name": "Kidney Size", "status": "Normal", "value": 96 },
+      { "name": "Spleen Volume", "status": "Normal", "value": 94 }
+    ],
+    "suggestedNextSteps": [
+      "Maintain a balanced diet low in saturated fats",
+      "Continue regular exercise",
+      "No immediate follow-up required",
+      "Schedule next abdominal scan in 2 years"
+    ],
+    "aiInsights": [
+      "Image quality: Very Good - Clear organ boundaries",
+      "Analysis confidence: Very High (92%)",
+      "All organ sizes within normal reference ranges",
+      "Risk assessment: Low risk for abdominal pathology"
+    ],
+    "healthRisk": "Low"
+  },
+  {
+    "id": 4,
+    "date": "2026-02-28",
+    "scanType": "MRI - Brain",
+    "aiDiagnosis": "Normal Brain Structure",
+    "confidence": 97,
+    "riskLevel": "Low",
+    "status": "Completed",
+    "patient": "John Doe",
+    "age": 42,
+    "scanImage": "https://images.unsplash.com/photo-1516549655169-df83a0774514",
+    "diagnosisDetail": "Normal - No Structural Abnormalities",
+    "possibleDiagnoses": [
+      {
+        "name": "Normal Brain MRI",
+        "risk": "None",
+        "description": "Brain structure, white matter, and grey matter all appear normal. No lesions, tumors or vascular abnormalities detected.",
+        "probability": 97
+      },
+      {
+        "name": "Age-related Changes",
+        "risk": "Very Low",
+        "description": "Minimal age-appropriate changes in white matter intensity — clinically insignificant.",
+        "probability": 3
+      }
+    ],
+    "detectedParameters": [
+      { "name": "Grey Matter", "status": "Normal", "value": 98 },
+      { "name": "White Matter", "status": "Normal", "value": 95 },
+      { "name": "Ventricle Size", "status": "Normal", "value": 97 }
+    ],
+    "suggestedNextSteps": [
+      "No neurological follow-up required",
+      "Maintain cognitive health with mental exercises",
+      "Continue regular health screenings",
+      "Return if any neurological symptoms develop"
+    ],
+    "aiInsights": [
+      "Image quality: Excellent - High-resolution MRI",
+      "Analysis confidence: Very High (97%)",
+      "No evidence of stroke, tumor, or demyelination",
+      "Risk assessment: Very low neurological risk"
+    ],
+    "healthRisk": "Low"
+  },
+  {
+    "id": 5,
+    "date": "2026-02-25",
+    "scanType": "Blood Test - Lipid Profile",
+    "aiDiagnosis": "Borderline High Cholesterol",
+    "confidence": 90,
+    "riskLevel": "Medium",
+    "status": "Completed",
+    "patient": "John Doe",
+    "age": 42,
+    "scanImage": "https://images.unsplash.com/photo-1579154204601-01588f351e67",
+    "diagnosisDetail": "Borderline High LDL Cholesterol",
+    "possibleDiagnoses": [
+      {
+        "name": "Hyperlipidemia",
+        "risk": "Medium",
+        "description": "LDL cholesterol is borderline high. Total cholesterol approaching upper limit of normal range.",
+        "probability": 90
+      },
+      {
+        "name": "Metabolic Syndrome Risk",
+        "risk": "Low",
+        "description": "Combined lipid profile pattern may indicate early metabolic syndrome risk.",
+        "probability": 10
+      }
+    ],
+    "detectedParameters": [
+      { "name": "LDL Cholesterol", "status": "Borderline", "value": 65 },
+      { "name": "HDL Cholesterol", "status": "Normal", "value": 80 },
+      { "name": "Triglycerides", "status": "Normal", "value": 75 }
+    ],
+    "suggestedNextSteps": [
+      "Reduce saturated fat and trans fat intake",
+      "Increase physical activity to 150 mins/week",
+      "Consult cardiologist for dietary guidance",
+      "Repeat lipid panel in 3 months"
+    ],
+    "aiInsights": [
+      "LDL above optimal but below high-risk threshold",
+      "Analysis confidence: High (90%)",
+      "HDL levels are healthy — protective factor present",
+      "Risk assessment: Medium risk if LDL continues to rise"
+    ],
+    "healthRisk": "Medium"
+  },
+  {
+    "id": 6,
+    "date": "2026-02-20",
+    "scanType": "X-Ray - Knee Joint",
+    "aiDiagnosis": "Mild Osteoarthritis",
+    "confidence": 85,
+    "riskLevel": "Medium",
+    "status": "Completed",
+    "patient": "John Doe",
+    "age": 42,
+    "scanImage": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b",
+    "diagnosisDetail": "Mild Osteoarthritis - Early Stage",
+    "possibleDiagnoses": [
+      {
+        "name": "Osteoarthritis",
+        "risk": "Medium",
+        "description": "Mild joint space narrowing and early osteophyte formation consistent with early-stage osteoarthritis.",
+        "probability": 85
+      },
+      {
+        "name": "Ligament Strain",
+        "risk": "Low",
+        "description": "Minor soft tissue changes may suggest previous ligament strain.",
+        "probability": 15
+      }
+    ],
+    "detectedParameters": [
+      { "name": "Joint Space", "status": "Mild Narrowing", "value": 60 },
+      { "name": "Bone Density", "status": "Normal", "value": 88 },
+      { "name": "Cartilage", "status": "Mild Wear", "value": 62 }
+    ],
+    "suggestedNextSteps": [
+      "Physical therapy and strengthening exercises",
+      "Maintain healthy weight to reduce joint stress",
+      "Use anti-inflammatory medication if needed",
+      "Follow up with orthopedic specialist"
+    ],
+    "aiInsights": [
+      "Early-stage changes detected — intervention advised",
+      "Analysis confidence: High (85%)",
+      "Bone density remains within acceptable limits",
+      "Risk assessment: Medium — progression likely without intervention"
+    ],
+    "healthRisk": "Medium"
+  },
+  {
+    "id": 7,
+    "date": "2026-02-15",
+    "scanType": "Chest X-Ray",
+    "aiDiagnosis": "Normal",
+    "confidence": 93,
+    "riskLevel": "Low",
+    "status": "Completed",
+    "patient": "John Doe",
+    "age": 42,
+    "scanImage": "https://images.unsplash.com/photo-1530497610245-94d3c16cda28",
+    "diagnosisDetail": "Normal - Clear Lung Fields",
+    "possibleDiagnoses": [
+      {
+        "name": "Normal Chest X-Ray",
+        "risk": "None",
+        "description": "Lung fields are clear with no infiltrates, effusions or consolidation detected.",
+        "probability": 93
+      },
+      {
+        "name": "Mild Pleural Thickening",
+        "risk": "Very Low",
+        "description": "Possible minimal pleural thickening, likely due to prior minor respiratory event.",
+        "probability": 7
+      }
+    ],
+    "detectedParameters": [
+      { "name": "Lung Clarity", "status": "Normal", "value": 96 },
+      { "name": "Diaphragm", "status": "Normal", "value": 98 },
+      { "name": "Mediastinum", "status": "Normal", "value": 95 }
+    ],
+    "suggestedNextSteps": [
+      "No immediate action required",
+      "Annual chest screening recommended",
+      "Avoid smoking and second-hand smoke",
+      "Report any breathing difficulties promptly"
+    ],
+    "aiInsights": [
+      "Image quality: Excellent",
+      "Analysis confidence: Very High (93%)",
+      "No signs of pneumonia, TB or malignancy",
+      "Risk assessment: Low respiratory risk"
+    ],
+    "healthRisk": "Low"
+  },
+  {
+    "id": 8,
+    "date": "2026-02-10",
+    "scanType": "Blood Test - Thyroid Function",
+    "aiDiagnosis": "Normal Thyroid Function",
+    "confidence": 96,
+    "riskLevel": "Low",
+    "status": "Completed",
+    "patient": "John Doe",
+    "age": 42,
+    "scanImage": "https://images.unsplash.com/photo-1579154204601-01588f351e67",
+    "diagnosisDetail": "Normal - TSH Within Reference Range",
+    "possibleDiagnoses": [
+      {
+        "name": "Normal Thyroid Function",
+        "risk": "None",
+        "description": "TSH, T3, and T4 levels all within normal reference ranges. No thyroid dysfunction detected.",
+        "probability": 96
+      },
+      {
+        "name": "Subclinical Hypothyroidism",
+        "risk": "Very Low",
+        "description": "TSH at upper end of normal range — minimal risk of subclinical hypothyroidism.",
+        "probability": 4
+      }
+    ],
+    "detectedParameters": [
+      { "name": "TSH Level", "status": "Normal", "value": 94 },
+      { "name": "T3 Level", "status": "Normal", "value": 97 },
+      { "name": "T4 Level", "status": "Normal", "value": 96 }
+    ],
+    "suggestedNextSteps": [
+      "Continue current lifestyle and diet",
+      "Annual thyroid function test recommended",
+      "Watch for fatigue or weight changes",
+      "Consult endocrinologist if symptoms develop"
+    ],
+    "aiInsights": [
+      "All thyroid markers within optimal range",
+      "Analysis confidence: Very High (96%)",
+      "No autoimmune thyroid markers elevated",
+      "Risk assessment: Very low thyroid disorder risk"
+    ],
+    "healthRisk": "Low"
+  },
+  {
+    "id": 9,
+    "date": "2026-02-05",
+    "scanType": "CT Scan - Chest",
+    "aiDiagnosis": "Minor Pulmonary Nodule",
+    "confidence": 82,
+    "riskLevel": "Medium",
+    "status": "Completed",
+    "patient": "John Doe",
+    "age": 42,
+    "scanImage": "https://images.unsplash.com/photo-1530497610245-94d3c16cda28",
+    "diagnosisDetail": "Small Pulmonary Nodule - Requires Monitoring",
+    "possibleDiagnoses": [
+      {
+        "name": "Benign Pulmonary Nodule",
+        "risk": "Low",
+        "description": "Small nodule (4mm) detected in right lower lobe. Size and morphology consistent with benign etiology.",
+        "probability": 82
+      },
+      {
+        "name": "Infectious Granuloma",
+        "risk": "Low",
+        "description": "Nodule characteristics may suggest old infectious granuloma from prior respiratory infection.",
+        "probability": 18
+      }
+    ],
+    "detectedParameters": [
+      { "name": "Nodule Size", "status": "Small (4mm)", "value": 55 },
+      { "name": "Lung Density", "status": "Normal", "value": 89 },
+      { "name": "Airway Patency", "status": "Normal", "value": 93 }
+    ],
+    "suggestedNextSteps": [
+      "Follow-up CT scan in 6 months",
+      "Avoid smoking completely",
+      "Consult pulmonologist for assessment",
+      "Monitor for respiratory symptoms"
+    ],
+    "aiInsights": [
+      "Small nodule detected — likely benign but requires monitoring",
+      "Analysis confidence: High (82%)",
+      "No enlarged lymph nodes detected",
+      "Risk assessment: Medium — surveillance CT recommended"
+    ],
+    "healthRisk": "Medium"
+  }
+]

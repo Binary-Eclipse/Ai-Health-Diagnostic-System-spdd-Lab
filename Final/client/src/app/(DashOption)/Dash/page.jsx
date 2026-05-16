@@ -103,7 +103,7 @@ const Page = async () => {
                         </h2>
                     </div>
 
-                    <Link href="/Diagnose" className="bg-[#19bf82] hover:bg-[#16a36f] text-white px-6 py-2 rounded-2xl flex items-center gap-2 w-full md:w-auto justify-center transition-colors">
+                    <Link href="/SymptomScan" className="bg-[#19bf82] hover:bg-[#16a36f] text-white px-6 py-2 rounded-2xl flex items-center gap-2 w-full md:w-auto justify-center transition-colors">
                         <HeartPulse size={18} />
                         New Diagnosis
                     </Link>
