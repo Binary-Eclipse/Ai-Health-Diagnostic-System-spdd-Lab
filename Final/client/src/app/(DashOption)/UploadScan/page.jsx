@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useState, useRef, useCallback } from "react";
+import { useRouter } from "next/navigation";
 import {
     Activity, FileText, LayoutGrid, FlaskConical, BookImage,
     UploadCloud, CheckCircle2, X, Brain, SquareCheckBig,
-    ShieldAlert, AlertCircle,
+    ArrowRight,
 } from "lucide-react";
-import useTriage from "@/lib/useTriage";
+import { useDiagnostic } from "@/lib/DiagnosticContext";
 
 const scanTypes = [
     { id: "xray", label: "X-ray", icon: Activity },
@@ -33,13 +34,14 @@ const uploadGuidelines = [
 ];
 
 const MedicalUploadPage = () => {
+    const router = useRouter();
+    const { setUploadData } = useDiagnostic();
     const [selectedScan, setSelectedScan] = useState(null);
     const [isDragging, setIsDragging] = useState(false);
     const [uploadedFile, setUploadedFile] = useState(null);
     const [uploadProgress, setUploadProgress] = useState(0);
     const [isUploading, setIsUploading] = useState(false);
     const fileInputRef = useRef(null);
-    const { submitTriage, result, loading, error } = useTriage();
 
     const handleFile = useCallback((file) => {
         if (!file) return;
@@ -70,13 +72,13 @@ const MedicalUploadPage = () => {
         if (fileInputRef.current) fileInputRef.current.value = "";
     };
 
-    const canAnalyze = Boolean(uploadedFile && !isUploading && selectedScan);
+    const canProceed = Boolean(uploadedFile && !isUploading && selectedScan);
 
-    const handleAnalyze = async () => {
-        if (!canAnalyze) return;
-        const scanLabel = scanTypes.find(s => s.id === selectedScan)?.label || selectedScan;
-        const symptomString = `Medical scan uploaded: ${scanLabel}. Please analyze this ${scanLabel} image for any abnormalities.`;
-        await submitTriage(symptomString, uploadedFile);
+    const handleAddDetails = () => {
+        if (!canProceed) return;
+        // Store file + scan type in shared context, then navigate
+        setUploadData(uploadedFile, selectedScan);
+        router.push("/SymptomScan");
     };
 
     return (
@@ -126,31 +128,11 @@ const MedicalUploadPage = () => {
                                     <button onClick={handleRemove} className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors duration-150"><X size={16} /></button>
                                 </div>
                             )}
-                            <button disabled={!canAnalyze || loading} onClick={handleAnalyze} className={`mt-5 w-full py-3.5 rounded-xl text-sm font-bold tracking-wide transition-all duration-200 ${canAnalyze && !loading ? "bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-white shadow-md shadow-emerald-100 cursor-pointer" : "bg-slate-200 text-slate-400 cursor-not-allowed"}`}>
-                                {loading ? "Analyzing with AI..." : isUploading ? `Uploading... ${uploadProgress}%` : "Analyze Scan"}
+                            <button disabled={!canProceed} onClick={handleAddDetails} className={`mt-5 w-full py-3.5 rounded-xl text-sm font-bold tracking-wide transition-all duration-200 flex items-center justify-center gap-2 ${canProceed ? "bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-white shadow-md shadow-emerald-100 cursor-pointer" : "bg-slate-200 text-slate-400 cursor-not-allowed"}`}>
+                                {isUploading ? `Uploading... ${uploadProgress}%` : <><ArrowRight size={16} /> Add Details</>}
                             </button>
                             {(!selectedScan || !uploadedFile) && (<p className="text-xs text-slate-400 text-center mt-2">{!selectedScan ? "Please select a scan type to continue" : "Please upload a file to continue"}</p>)}
                         </div>
-                        {/* Results */}
-                        {error && (<div className="bg-red-50 p-4 rounded-2xl border border-red-200 text-red-700 text-sm"><p className="font-bold flex items-center gap-2"><AlertCircle size={16} /> Error</p><p>{error}</p></div>)}
-                        {result?.data && (
-                            <div className={`p-6 rounded-2xl border-2 space-y-4 ${result.data.triage_level === 'Emergency' ? 'bg-red-50 border-red-200' : result.data.triage_level === 'Urgent' ? 'bg-orange-50 border-orange-200' : 'bg-emerald-50 border-emerald-200'}`}>
-                                <div className="flex items-center gap-3">
-                                    {result.data.triage_level === 'Emergency' ? <ShieldAlert className="w-7 h-7 text-red-600" /> : result.data.triage_level === 'Urgent' ? <AlertCircle className="w-7 h-7 text-orange-600" /> : <CheckCircle2 className="w-7 h-7 text-emerald-600" />}
-                                    <h2 className="text-xl font-black uppercase">{result.data.triage_level}</h2>
-                                </div>
-                                <div className="bg-white p-4 rounded-xl border border-slate-100">
-                                    <h3 className="text-sm font-bold text-slate-700 mb-2">AI Assessment</h3>
-                                    <p className="text-sm text-slate-600 whitespace-pre-wrap">{result.data.assessment}</p>
-                                </div>
-                                {result.data.cnn_analysis && (
-                                    <div className="bg-white p-4 rounded-xl border border-slate-100">
-                                        <h3 className="text-sm font-bold text-slate-700 mb-2">CNN X-ray Findings</h3>
-                                        <p className="text-sm text-slate-600">Prediction: <span className="font-medium">{result.data.cnn_analysis.prediction}</span> | Confidence: <span className="font-medium">{(result.data.cnn_analysis.confidence * 100).toFixed(1)}%</span></p>
-                                    </div>
-                                )}
-                            </div>
-                        )}
                     </div>
                     <div className="xl:col-span-3 flex flex-col gap-6">
                         <div className="bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-2xl shadow-md p-6 text-white">

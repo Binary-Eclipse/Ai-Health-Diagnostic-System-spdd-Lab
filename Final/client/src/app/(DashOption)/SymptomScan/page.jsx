@@ -4,10 +4,12 @@ import React, { useState } from "react";
 import {
   CheckCircle, AlertCircle, ChevronDown, Brain,
   Stethoscope, BarChart2, BookOpen, Zap,
-  TrendingUp, Activity, Info, CheckCircle2,
-  Calendar, Save, ShieldAlert,
+  Activity, CheckCircle2, Calendar, Save, ShieldAlert,
+  FileText
 } from "lucide-react";
 import useTriage from "@/lib/useTriage";
+import { useDiagnostic } from "@/lib/DiagnosticContext";
+import SymptomInput from "../Diagnose/SymptomInput";
 
 const SYMPTOMS = [
   "Fever","Headache","Cough","Fatigue","Nausea","Dizziness",
@@ -47,7 +49,7 @@ function TriageResultCard({ result }) {
   };
   const theme = getTheme();
   return (
-    <div id="results-section" className="flex flex-col gap-6">
+    <div id="results-section" className="flex flex-col gap-6 mt-6">
       <div className="bg-emerald-50 border border-emerald-200 rounded-2xl px-6 py-4 flex items-center gap-4">
         <div className="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center flex-shrink-0">
           <Activity size={22} className="text-white" />
@@ -76,6 +78,11 @@ function TriageResultCard({ result }) {
               <span className="text-slate-500">Prediction: <span className="text-slate-800 font-medium">{cnn_analysis.prediction}</span></span>
               <span className="text-slate-500">Confidence: <span className="text-slate-800 font-medium">{(cnn_analysis.confidence * 100).toFixed(1)}%</span></span>
             </div>
+            {cnn_analysis.anomalies?.length > 0 && (
+                <div className="mt-2 flex flex-wrap gap-2">
+                    {cnn_analysis.anomalies.map(a => <span key={a} className="bg-red-50 text-red-600 text-xs px-2 py-0.5 rounded font-bold uppercase">{a}</span>)}
+                </div>
+            )}
           </div>
         )}
         {triage_level === 'Emergency' && (
@@ -109,26 +116,37 @@ function TriageResultCard({ result }) {
 }
 
 const SymptomScan = () => {
+  const { diagnosticData, clearUploadData } = useDiagnostic();
   const [age, setAge] = useState("");
   const [gender, setGender] = useState("");
   const [selectedSymptoms, setSelected] = useState([]);
   const [duration, setDuration] = useState("");
-  const [severity, setSeverity] = useState(5);
+  const [patientConcern, setPatientConcern] = useState("");
+  
   const { submitTriage, result, loading, error } = useTriage();
 
   const toggleSymptom = (s) => setSelected((prev) => prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]);
 
   const handleAnalyze = async () => {
-    if (!age || !gender || selectedSymptoms.length === 0 || !duration) {
-      alert("Please fill in all fields and select at least one symptom.");
+    if (!age || !gender || (selectedSymptoms.length === 0 && !patientConcern) || !duration) {
+      alert("Please fill in all fields and select at least one symptom or describe your concern.");
       return;
     }
-    const symptomString = `Patient: ${age} years old, ${gender}. Symptoms: ${selectedSymptoms.join(", ")}. Duration: ${duration}. Severity: ${severity}/10.`;
-    await submitTriage(symptomString, null);
+    
+    let symptomString = `Patient: ${age} years old, ${gender}. Duration: ${duration}. `;
+    if (selectedSymptoms.length > 0) {
+      symptomString += `Symptoms: ${selectedSymptoms.join(", ")}. `;
+    }
+    if (patientConcern) {
+      symptomString += `Patient Concern: ${patientConcern}. `;
+    }
+    if (diagnosticData.scanType) {
+       symptomString += `Uploaded Scan Type: ${diagnosticData.scanType}. `;
+    }
+
+    await submitTriage(symptomString, diagnosticData.file);
     setTimeout(() => { document.getElementById("results-section")?.scrollIntoView({ behavior: "smooth" }); }, 300);
   };
-
-  const severityPct = ((severity - 1) / 9) * 100;
 
   return (
     <div className="min-h-screen">
@@ -139,6 +157,28 @@ const SymptomScan = () => {
         </div>
         <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
           <div className="xl:col-span-2 flex flex-col gap-6">
+            
+            {/* Uploaded File Indicator (from Context) */}
+            {diagnosticData.file && (
+              <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <FileText size={20} className="text-white" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-slate-800">Uploaded Scan: {diagnosticData.scanType}</p>
+                    <p className="text-xs text-slate-500">{diagnosticData.file.name}</p>
+                  </div>
+                </div>
+                <button 
+                  onClick={clearUploadData}
+                  className="text-xs font-semibold text-red-500 hover:bg-red-100 px-3 py-1.5 rounded-lg transition-colors"
+                >
+                  Remove Scan
+                </button>
+              </div>
+            )}
+
             {/* Patient Information */}
             <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
               <h2 className="text-lg font-bold text-slate-900 mb-5">Patient Information</h2>
@@ -178,7 +218,7 @@ const SymptomScan = () => {
                 </div>
               )}
             </div>
-            {/* Additional Details */}
+            {/* Additional Details & Voice/Text Input */}
             <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
               <h2 className="text-lg font-bold text-slate-900 mb-5">Additional Details</h2>
               <div className="flex flex-col gap-1.5 mb-6">
@@ -191,26 +231,21 @@ const SymptomScan = () => {
                   <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                 </div>
               </div>
-              <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between">
-                  <label className="text-sm font-medium text-slate-700">Severity Level</label>
-                  <span className="text-sm font-semibold text-slate-800">{severity}/10</span>
-                </div>
-                <div className="relative w-full">
-                  <div className="absolute top-1/2 left-0 w-full h-2 -translate-y-1/2 rounded-full bg-slate-200 pointer-events-none" />
-                  <div className="absolute top-1/2 left-0 h-2 -translate-y-1/2 rounded-full bg-slate-800 pointer-events-none" style={{ width: `${severityPct}%` }} />
-                  <input type="range" min="1" max="10" value={severity} onChange={(e) => setSeverity(Number(e.target.value))} className="relative w-full h-2 appearance-none bg-transparent cursor-pointer z-10 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-slate-800 [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:shadow-md [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-slate-800 [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:shadow-md" />
-                </div>
-                <div className="flex justify-between text-xs text-slate-400 font-medium">
-                  <span>Mild</span><span>Moderate</span><span>Severe</span>
-                </div>
+              
+              <div className="flex flex-col gap-1.5">
+                <label className="text-sm font-medium text-slate-700">Patient Concern (Text or Voice)</label>
+                <p className="text-xs text-slate-500 mb-2">Describe any other details about your condition in English or Bengali.</p>
+                <SymptomInput value={patientConcern} onChange={setPatientConcern} />
               </div>
             </div>
+
             {/* Analyze Button */}
             <button onClick={handleAnalyze} disabled={loading} className="w-full py-4 rounded-2xl bg-emerald-400 hover:bg-emerald-500 active:scale-[0.99] text-white text-base font-semibold shadow-md shadow-emerald-100 transition-all duration-200 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2">
               {loading ? (<><div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />Analyzing...</>) : "Analyze with AI"}
             </button>
-            {error && (<div className="bg-red-50 p-4 rounded-2xl border border-red-200 text-red-700 text-sm"><p className="font-bold flex items-center gap-2"><AlertCircle size={16} /> Error</p><p>{error}</p></div>)}
+            {error && (<div className="bg-red-50 p-4 rounded-2xl border border-red-200 text-red-700 text-sm mt-4"><p className="font-bold flex items-center gap-2"><AlertCircle size={16} /> Error</p><p>{error}</p></div>)}
+            
+            {/* Results Section */}
             {result && <TriageResultCard result={result} />}
           </div>
           {/* Right Sidebar */}
