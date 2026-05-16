@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import useTriage from "@/lib/useTriage";
 import { useDiagnostic } from "@/lib/DiagnosticContext";
-import SymptomInput from "../Diagnose/SymptomInput";
+import SymptomInput from "@/app/Components/Diagnose/SymptomInput";
 
 const SYMPTOMS = [
   "Fever","Headache","Cough","Fatigue","Nausea","Dizziness",
