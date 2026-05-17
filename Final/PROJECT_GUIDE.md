@@ -12,22 +12,22 @@ This document covers:
 ### System Architecture
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│                    Docker Network                       │
-│                                                         │
-│  ┌──────────┐    ┌──────────┐    ┌──────────────────┐  │
-│  │ client   │───▶│  server  │───▶│   ai-service     │  │
-│  │ React    │    │ Node.js  │    │   FastAPI/Python  │  │
-│  │ :3000    │    │ :5000    │    │   :8000           │  │
-│  └──────────┘    └────┬─────┘    └──────────────────┘  │
-│                       │                                 │
-│                  ┌────▼─────┐                          │
-│                  │    db    │                          │
-│                  │PostgreSQL│                          │
-│                  │+ pgvector│                          │
-│                  │ :5432    │                          │
-│                  └──────────┘                          │
-└─────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────┐
+│                      Docker Network                         │
+│                                                             │
+│  ┌──────────┐    ┌──────────┐    ┌──────────────────────┐  │
+│  │ client   │───▶│  server  │───▶│     ai-service       │  │
+│  │ Next.js  │    │ Node.js  │    │   FastAPI / Python   │  │
+│  │ :3000    │    │ :5000    │    │   :8000              │  │
+│  └──────────┘    └────┬─────┘    └──────────────────────┘  │
+│         │             │                                     │
+│         ▼        ┌────▼─────┐                              │
+│       mongo      │    db    │                              │
+│       MongoDB    │PostgreSQL│                              │
+│       :27017     │+pgvector │                              │
+│                  │ :5432    │                              │
+│                  └──────────┘                              │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 ### Component Requirements
@@ -36,15 +36,15 @@ This document covers:
 |---|---|---|---|---|
 | **client** | Next.js 15 + Tailwind CSS v4 | User-facing frontend UI | 3000 | node:18-alpine |
 | **server** | Node.js + Express + Prisma | Orchestrator / backend API | 5000 | node:18-alpine |
-| **ai-service** | Python + FastAPI + ONNX | CNN X-ray inference | 8000 | python:3.9-slim |
-| **db** | PostgreSQL + pgvector | Primary database + vector store | 5432 | ankane/pgvector |
-| **mongo** | MongoDB 6.0 | Authentication & History store | 27017 | mongo:latest |
+| **ai-service** | Python + FastAPI | Mock CNN image inference (upgrade: ONNX ResNet-50) | 8000 | python:3.9-slim |
+| **db** | PostgreSQL + pgvector | Primary database + vector store (Patient & Report) | 5432 | ankane/pgvector |
+| **mongo** | MongoDB 6.0 | Authentication & Diagnostic History store | 27017 | mongo:latest |
 
 ### Software Prerequisites
 
 | Software | Minimum Version | Purpose | Download |
 |---|---|---|---|
-| **Docker Desktop** | 4.x | Runs all 4 containers | https://www.docker.com/products/docker-desktop |
+| **Docker Desktop** | 4.x | Runs all 5 containers | https://www.docker.com/products/docker-desktop |
 | **Node.js** | 18.x LTS | Running Prisma migrations locally | https://nodejs.org |
 | **Git** | Any | Cloning the repository | https://git-scm.com |
 | **Chrome or Edge** | Latest | Bengali voice recognition (Web Speech API) | — |
@@ -53,8 +53,9 @@ This document covers:
 
 | Service | Purpose | How to get |
 |---|---|---|
-| **Gemini API Key** | Powers AI triage reasoning | https://aistudio.google.com/app/apikey (free) |
+| **Gemini API Key** | Powers AI triage reasoning (Gemini 2.5 Flash) | https://aistudio.google.com/app/apikey (free) |
 | **PostgreSQL** (via Docker) | Database — handled automatically by Docker | Included in `docker-compose.yml` |
+| **MongoDB** (via Docker) | Auth & History — handled automatically by Docker | Included in `docker-compose.yml` |
 
 ---
 
@@ -64,7 +65,7 @@ This document covers:
 
 ```bash
 git clone <your-repo-url>
-cd "b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab/Final/ai-health-system"
+cd "b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab/Final"
 ```
 
 ### Step 2 — Set up environment variables
@@ -97,15 +98,21 @@ Open **Docker Desktop** and wait for the whale icon in the system tray to show "
 docker-compose up -d --build
 ```
 
+> ⏱️ The first build downloads Python dependencies and Node modules. Subsequent builds use cached layers and are much faster.
+
 ### Step 5 — Run database migrations
 
-Once the containers are up, you need to initialize the PostgreSQL schema:
+Once the containers are up, initialize the PostgreSQL schema:
 
 ```bash
 docker-compose exec server npx prisma migrate deploy
 ```
 
-> ⏱️ The first build will take 5–15 minutes because it downloads Python ML libraries (~2.5 GB for the AI service). Subsequent builds are fast (cached layers).
+### Step 6 — (Optional) Seed the database
+
+```bash
+node seed.js
+```
 
 ### Step 7 — Verify all containers are running
 
@@ -113,7 +120,7 @@ docker-compose exec server npx prisma migrate deploy
 docker-compose ps
 ```
 
-All 4 containers should show **Up**:
+All **5** containers should show **Up**:
 ```
 ai-health-system-client-1      Up   0.0.0.0:3000->3000/tcp
 ai-health-system-server-1      Up   0.0.0.0:5000->5000/tcp
@@ -129,7 +136,8 @@ ai-health-system-mongo-1       Up   0.0.0.0:27017->27017/tcp
 | Frontend | http://localhost:3000 |
 | Backend API | http://localhost:5000 |
 | AI Service | http://localhost:8000 |
-| AI Service Docs | http://localhost:8000/docs |
+| AI Service Docs (Swagger) | http://localhost:8000/docs |
+| Health Check | http://localhost:5000/health |
 
 ### Useful Commands
 
@@ -142,7 +150,7 @@ docker-compose logs -f ai-service
 # Stop all containers
 docker-compose down
 
-# Stop and delete all data (full reset)
+# Stop and delete all data (full reset — wipes PostgreSQL & MongoDB volumes)
 docker-compose down -v
 
 # Rebuild only one service after a code change
@@ -165,10 +173,11 @@ Deploy each component to the optimal free tier service:
 
 | Component | Service | Cost | Notes |
 |---|---|---|---|
-| **Frontend (React)** | Vercel | Free | Lightning fast, never sleeps |
-| **Backend (Node.js)** | Railway | Free tier | 500MB RAM is plenty for Node.js |
-| **AI Service (FastAPI)** | Hugging Face Spaces | Free tier | 16GB RAM for PyTorch, **will sleep** if inactive |
+| **Frontend (Next.js)** | Vercel | Free | Lightning fast, never sleeps — already live at `mediscan-weld.vercel.app` |
+| **Backend (Node.js)** | Railway | Free tier | 500 MB RAM is plenty for Node.js |
+| **AI Service (FastAPI)** | Hugging Face Spaces | Free tier | Current mock CNN is extremely lightweight; real ResNet-50 needs more RAM |
 | **Database (PostgreSQL)** | Railway Postgres | Free tier | Includes pgvector, integrated with backend |
+| **MongoDB** | MongoDB Atlas | Free tier (M0) | 512 MB free forever |
 
 > **⚠️ Note on Hugging Face "Sleep Mode":**
 > After 48 hours of inactivity, Hugging Face puts your Space to sleep. **You must manually click "Restart" on your Space 10 minutes before your project presentation** to avoid a 5-minute cold start delay in front of your professors.
@@ -180,25 +189,26 @@ Please see [`HOSTING_PLAN.md`](HOSTING_PLAN.md) for the exact step-by-step instr
 
 ### Option B — Alternative Managed Services
 
-Deploy each component to a free/cheap managed service:
-
 | Component | Service | Cost | Notes |
 |---|---|---|---|
-| **Frontend (React)** | Vercel or Netlify | Free | Automatic CI/CD from GitHub |
+| **Frontend (Next.js)** | Vercel or Netlify | Free | Automatic CI/CD from GitHub |
 | **Backend (Node.js)** | Railway or Render | Free tier | Automatic deploys |
-| **AI Service (FastAPI)** | Railway or Hugging Face Spaces | Free tier | Heavy — may need paid tier |
-| **Database (PostgreSQL)** | Neon or Railway Postgres | Free tier | Supports pgvector |
+| **AI Service (FastAPI)** | Railway or Hugging Face Spaces | Free tier | Current mock is light; real model may need paid tier |
+| **Database (PostgreSQL)** | Neon or Railway Postgres | Free tier | Both support pgvector |
+| **MongoDB** | MongoDB Atlas M0 | Free | 512 MB, sufficient for auth & history |
 
-> **⚠️ Note on AI Service Hosting Requirements:**
-> The `ai-service` is "Heavy" because it loads a full PyTorch ResNet-50 model into memory. 
-> - **Resource Requirements**: It needs at least **1.5 GB to 2 GB of RAM** just to start up, plus ~2 GB of disk space for the PyTorch dependencies.
-> - **The Problem**: Free tiers on Railway (500MB RAM) or Hugging Face Spaces (16GB RAM for free but slow CPU spin-ups) might struggle or crash with "Out of Memory" (OOM) errors.
-> 
-> **How to reduce the load for free hosting:**
-> 1. **Use ONNX Runtime**: Convert the `.pth` model to an `.onnx` model. ONNX Runtime is extremely lightweight and fast for CPU inference, removing the need to install the massive 2GB `torch` library.
-> 2. **Use a Smaller CNN**: Swap ResNet-50 for `MobileNetV3` or `EfficientNet-B0`. They require much less RAM (often < 300MB) while maintaining decent accuracy.
-> 3. **Quantization**: Apply INT8 or FP16 quantization to the model weights to halve the memory footprint.
-> 4. **Offload entirely**: Skip hosting the Python AI service and use a third-party Vision API (like Gemini Pro Vision, if supported, or AWS Rekognition) directly from your Node.js backend.
+> **⚠️ Note on AI Service Hosting — Current vs. Future:**
+> The **current mock CNN** (`cnn_inference.py`) uses only `hashlib` and `random` — no ML libraries. It starts in seconds and uses < 50 MB of RAM, making it perfectly viable for any free tier.
+>
+> If you upgrade to the **real ResNet-50 model** (PyTorch), the service will require:
+> - **1.5–2 GB RAM** to load PyTorch + model weights
+> - **~2 GB disk** for the PyTorch dependency layer
+>
+> **Options to keep it lightweight with a real model:**
+> 1. **Use ONNX Runtime**: Export `.pth` → `.onnx` (see Appendix below). Drops RAM from ~1.5 GB to ~200 MB.
+> 2. **Use a Smaller CNN**: Swap ResNet-50 for `MobileNetV3` or `EfficientNet-B0`.
+> 3. **Quantization**: Apply INT8 or FP16 quantization to halve the memory footprint.
+> 4. **Offload entirely**: Use Gemini Pro Vision or AWS Rekognition directly from Node.js.
 
 #### Frontend deployment (Vercel)
 ```bash
@@ -207,9 +217,12 @@ npm run build
 # Push to GitHub, connect repo to vercel.com, done.
 ```
 
-Set environment variable in Vercel dashboard:
+Set environment variables in Vercel dashboard:
 ```
-REACT_APP_API_URL=https://your-backend.railway.app
+NEXT_PUBLIC_AI_API_URL=https://your-backend.railway.app/api
+BETTER_AUTH_URL=https://your-frontend.vercel.app
+BETTER_AUTH_SECRET=your_secret
+AUTH_DB_URI=mongodb+srv://...  (from MongoDB Atlas)
 ```
 
 #### Backend deployment (Railway)
@@ -220,6 +233,7 @@ REACT_APP_API_URL=https://your-backend.railway.app
    GEMINI_API_KEY=your_key
    DATABASE_URL=postgresql://...  (from Railway Postgres plugin)
    AI_SERVICE_URL=https://your-ai-service.railway.app
+   CORS_ORIGIN=https://your-frontend.vercel.app
    ```
 
 #### Database (Neon + pgvector)
@@ -238,7 +252,7 @@ Deploy the entire `docker-compose.yml` stack on a single Linux server.
 | Resource | Minimum | Recommended |
 |---|---|---|
 | CPU | 2 vCPU | 4 vCPU |
-| RAM | 4 GB | 8 GB (AI service needs ~2 GB) |
+| RAM | 4 GB | 8 GB (real AI model needs ~2 GB) |
 | Storage | 20 GB | 40 GB (Docker images are large) |
 | OS | Ubuntu 22.04 LTS | Ubuntu 22.04 LTS |
 
@@ -257,12 +271,13 @@ sudo apt install docker-compose-plugin
 
 # 4. Clone the repository
 git clone <your-repo-url>
-cd "b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab/Final/ai-health-system"
+cd "b1t.SPDD.Ai-Health-Diagnostic-System-spdd-Lab/Final"
 
 # 5. Create .env file
-echo 'GEMINI_API_KEY="your_key"' > .env
+cp .env.md .env
+# Edit .env and fill in your GEMINI_API_KEY and other secrets
 
-# 6. Build and start
+# 6. Build and start all 5 services
 docker-compose up -d --build
 
 # 7. Run migrations
@@ -303,8 +318,6 @@ sudo certbot --nginx -d yourdomain.com
 ```
 
 #### Update client API URL for production
-The frontend manages the backend URL via environment variables. In production, you should set this in your hosting provider's dashboard (e.g., Vercel).
-
 **File**: `Final/client/.env.local` (Local) or Vercel Dashboard
 ```env
 # Development
@@ -326,21 +339,21 @@ const API_URL = process.env.NEXT_PUBLIC_AI_API_URL || 'http://localhost:5000/api
 - [ ] Replace `POSTGRES_PASSWORD: password` in `docker-compose.yml` with a strong password
 - [ ] Set `NODE_ENV=production` in server environment
 - [ ] Add HTTPS (SSL certificate via Let's Encrypt / Certbot)
-- [ ] Restrict CORS in `server/src/index.js` to your frontend domain only
-- [ ] Enable JWT authentication for all `/api/triage` and `/api/reports` routes
+- [ ] Restrict CORS in `server/src/index.js` to your frontend domain only (use `CORS_ORIGIN` env var)
 - [ ] Ensure `.env` files are in `.gitignore` and never committed
 - [ ] Review Gemini API rate limits and set up billing alerts in Google Cloud Console
-- [ ] Configure Hugging Face Space visibility appropriately (Public Spaces mean anyone can hit your AI endpoint, consider using tokens for production).
+- [ ] Configure MongoDB Atlas IP allowlist to your server IP only
+- [ ] Configure Hugging Face Space visibility appropriately (Public Spaces allow anyone to hit your AI endpoint — consider private Spaces or token-gated requests for production)
 
 ---
 
 ## 5. Appendix: PyTorch to ONNX Conversion Guide
 
-refer to [5.1 pytorch and onnx.md](../AI/b1tranger/prompts/5.1%20pytorch%20and%20onnx.md) for further notes on this
+> Refer to [`5.1 pytorch and onnx.md`](../AI/b1tranger/prompts/5.1%20pytorch%20and%20onnx.md) for further notes.
 
-If you decide to host the AI service on a heavily constrained server (like Railway's 500MB tier), you must convert your PyTorch model to ONNX format to eliminate the heavy PyTorch dependency.
+If you decide to upgrade from the mock CNN to a real trained model and need to host on a memory-constrained server, convert your PyTorch model to ONNX format to eliminate the heavy PyTorch dependency.
 
-### Step 1: Export the Model (Run locally on your machine)
+### Step 1: Export the Model (Run locally)
 
 Create a short Python script (`export_onnx.py`) to convert your trained `.pth` model to an `.onnx` file:
 
@@ -353,17 +366,17 @@ model = models.resnet50()
 
 # 2. Load the trained weights (if you have them)
 # model.load_state_dict(torch.load("my_trained_xray_model.pth"))
-model.eval() # Set it to testing/evaluation mode
+model.eval()  # Set to evaluation mode
 
 # 3. Create a dummy blank image (1 image, 3 color channels, 224x224 pixels)
 dummy_input = torch.randn(1, 3, 224, 224)
 
 # 4. Export it to ONNX format
 torch.onnx.export(
-    model, 
-    dummy_input, 
-    "optimized_xray_model.onnx", 
-    input_names=["input"], 
+    model,
+    dummy_input,
+    "optimized_xray_model.onnx",
+    input_names=["input"],
     output_names=["output"]
 )
 print("Conversion complete: optimized_xray_model.onnx generated!")
@@ -371,49 +384,59 @@ print("Conversion complete: optimized_xray_model.onnx generated!")
 
 ### Step 2: Update the AI Service Dependencies
 
-In `Final/ai-health-system/ai-service/requirements.txt`:
-1. **Delete**: `torch` and `torchvision`.
-2. **Add**: `onnxruntime` and `numpy`.
+In `Final/ai-service/requirements.txt`:
+1. **Add**: `onnxruntime` and `Pillow`.
+2. *(If using a real PyTorch model previously)* **Remove**: `torch` and `torchvision`.
 
 ### Step 3: Update `cnn_inference.py`
 
-Modify `Final/ai-health-system/ai-service/app/processors/cnn_inference.py` to use `onnxruntime` instead of `torch`:
+Replace the mock logic in `Final/ai-service/app/processors/cnn_inference.py` with ONNX Runtime inference:
 
 ```python
 import onnxruntime as ort
 import numpy as np
 from PIL import Image
+import io
 
 # Load the ONNX model session
-ort_session = ort.InferenceSession("optimized_xray_model.onnx")
+ort_session = ort.InferenceSession("app/models/optimized_xray_model.onnx")
 
-def preprocess_image(image: Image.Image) -> np.ndarray:
-    # Manual preprocessing without torchvision
+def preprocess_image(image_bytes: bytes) -> np.ndarray:
+    image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
     image = image.resize((224, 224))
     img_array = np.array(image, dtype=np.float32) / 255.0
-    
+
     # Normalize with ImageNet mean and std
     mean = np.array([0.485, 0.456, 0.406])
-    std = np.array([0.229, 0.224, 0.225])
+    std  = np.array([0.229, 0.224, 0.225])
     img_array = (img_array - mean) / std
-    
+
     # Transpose to (channels, height, width) and add batch dimension
     img_array = np.transpose(img_array, (2, 0, 1))
     img_array = np.expand_dims(img_array, axis=0)
     return img_array
 
-def run_inference(image: Image.Image):
-    input_array = preprocess_image(image)
-    
-    # Run the model!
-    ort_inputs = {ort_session.get_inputs()[0].name: input_array}
-    ort_outs = ort_session.run(None, ort_inputs)
-    
-    # The rest of the post-processing (softmax, argmax) is done via numpy
-    predictions = ort_outs[0][0]
-    predicted_idx = np.argmax(predictions)
-    
-    return predicted_idx
+def detect_anomalies(image_bytes: bytes) -> dict:
+    input_array = preprocess_image(image_bytes)
+    ort_inputs  = {ort_session.get_inputs()[0].name: input_array}
+    ort_outs    = ort_session.run(None, ort_inputs)
+
+    predictions  = ort_outs[0][0]
+    predicted_idx = int(np.argmax(predictions))
+    confidence    = float(np.max(predictions))
+
+    # Map index to clinical finding
+    LABELS = ["Normal", "Consolidation", "Pleural Effusion", "Cardiomegaly", "Nodule"]
+    prediction = LABELS[predicted_idx % len(LABELS)]
+    anomalies  = [] if prediction == "Normal" else [prediction]
+
+    return {
+        "prediction":  prediction,
+        "confidence":  round(confidence, 3),
+        "anomalies":   anomalies,
+        "model":       "ResNet-50-ONNX",
+        "disclaimer":  "For demonstration only. Clinical radiology review required."
+    }
 ```
 
-This simple switch drops your AI Service's RAM usage from ~1.5GB down to ~200MB, making it perfectly viable for almost any free hosting tier!
+This switch drops the AI Service RAM usage from ~1.5 GB down to ~200 MB, making it viable for almost any free hosting tier.

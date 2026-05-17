@@ -1,22 +1,22 @@
 # MediScan AI: Health Diagnostic System (Bangladesh)
 
-MediScan AI is a state-of-the-art, multi-modal AI health triage system specifically tailored for the medical landscape of Bangladesh. It empowers users with fast, affordable, and evidence-based diagnostic support by combining advanced image recognition (CNN) with intelligent reasoning (Gemini 1.5 Flash).
+MediScan AI is a state-of-the-art, multi-modal AI health triage system specifically tailored for the medical landscape of Bangladesh. It empowers users with fast, affordable, and evidence-based diagnostic support by combining image upload analysis with intelligent reasoning powered by Gemini 2.5 Flash.
 
 ## 🚀 Key Features
-- **Multi-Modal Input**: Submit symptoms via natural language text, **Bengali voice commands**, or uploaded **Chest X-rays** (JPEG/PNG).
+- **Multi-Modal Input**: Submit symptoms via natural language text, **Bengali voice commands**, or uploaded **medical scans** (JPEG/PNG/PDF — X-ray, MRI, CT, blood reports, prescriptions).
 - **AI Triage System**: Automatically classifies cases into **Stable**, **Urgent**, or **Emergency** levels based on clinical severity.
-- **RAG-Grounded Reasoning**: Uses Retrieval-Augmented Generation to ground AI responses in official **Bangladesh Medical Protocols** (Dengue, Typhoid, Pneumonia, etc.).
-- **CNN Image Diagnostics**: Utilizes a ResNet-50 architecture to detect anomalies in medical scans with high precision.
-- **Secure Authentication**: Robust user sessions and history management powered by **Better-Auth** and **MongoDB**.
-- **Diagnostic History**: Persistent tracking of health scans and triage results for long-term health monitoring.
+- **RAG-Grounded Reasoning**: Uses Retrieval-Augmented Generation (currently mock context; upgrade path: pgvector similarity search) to ground AI responses in official **Bangladesh Medical Protocols** — 43 diseases covered across `data/medical_protocols/`.
+- **CNN Image Diagnostics**: AI service analyses uploaded medical images and returns a prediction, confidence score, and detected anomalies. *(Current state: deterministic hash-based mock model — no PyTorch dependency. Upgrade path: ONNX-exported ResNet-50.)*
+- **Secure Authentication**: Robust user sessions powered by **Better-Auth** and **MongoDB Atlas**.
+- **Diagnostic History**: Persistent tracking of triage results and scan history stored in MongoDB via the Next.js `/api/history` route.
 
 ## 🏗️ Technical Architecture
 - **Frontend**: Next.js 15 (React 19) + Tailwind CSS v4 + daisyUI v5.
-- **Backend Orchestrator**: Node.js & Express with Prisma ORM.
-- **AI Microservice**: Python & FastAPI (CNN Inference via ONNX/PyTorch).
-- **Primary Database**: PostgreSQL + `pgvector` (for Medical Protocol RAG).
-- **Auth/History Database**: MongoDB Atlas.
-- **AI Engine**: Gemini 1.5 Flash (Reasoning) & ResNet-50 (Vision).
+- **Backend Orchestrator**: Node.js & Express with Prisma ORM + Helmet & CORS.
+- **AI Microservice**: Python & FastAPI (CNN image inference, port 8000).
+- **Primary Database**: PostgreSQL + `pgvector` (Patient & Report schema via Prisma).
+- **Auth/History Database**: MongoDB Atlas (via Better-Auth adapter).
+- **AI Engine**: **Gemini 2.5 Flash** (Triage Reasoning) & hash-based mock CNN (Vision, upgrade path → ResNet-50 ONNX).
 
 ## 🛠️ Quick Start (Local Development)
 
@@ -51,14 +51,14 @@ MediScan AI is a state-of-the-art, multi-modal AI health triage system specifica
    docker-compose up --build
    ```
 
-   to see progress:
+   To see verbose build progress:
 
    ```bash
    docker-compose build --progress=plain
    docker-compose up
    ```
 
-   *To stop previous instances and restart with new changes, run:*
+   *To stop previous instances and restart with new changes:*
    ```bash
    docker-compose down
    docker-compose up -d --build
@@ -68,9 +68,11 @@ MediScan AI is a state-of-the-art, multi-modal AI health triage system specifica
    - **Web UI**: http://localhost:3000
    - **Backend API**: http://localhost:5000
    - **AI Microservice**: http://localhost:8000
+   - **AI Service Docs (Swagger)**: http://localhost:8000/docs
 
 ## 📂 Project Structure
 ```text
+Final/
 ├── .env
 ├── .env.md
 ├── DATA_COLLECTION_GUIDE.md
@@ -79,175 +81,112 @@ MediScan AI is a state-of-the-art, multi-modal AI health triage system specifica
 ├── HOSTING_PLAN.md
 ├── PROJECT_GUIDE.md
 ├── README.md
+├── VISUAL_SUMMARY_DIAGRAMS.md
+├── ACADEMIC_FINAL_REPORT_REVISED.md
+├── REPORT_INDEX_GUIDE.md
 ├── ai-health-system-run-guide.md
-├── ai-service
+├── documentation.md
+├── docker-compose.yml
+├── seed.js
+├── ai-service/
 │   ├── Dockerfile
-│   ├── app
-│   │   ├── main.py
-│   │   └── processors
-│   │       └── cnn_inference.py
-│   └── requirements.txt
-├── client
-│   ├── .dockerignore
-│   ├── .env.example
+│   ├── requirements.txt               ← fastapi, uvicorn, python-multipart
+│   └── app/
+│       ├── main.py                    ← FastAPI app; exposes POST /diagnose-xray
+│       └── processors/
+│           └── cnn_inference.py       ← Mock hash-based CNN (no PyTorch)
+├── client/
+│   ├── Dockerfile
 │   ├── .env.local
-│   ├── .gitignore
-│   ├── Dockerfile
-│   ├── README.md
-│   ├── eslint.config.mjs
-│   ├── jsconfig.json
-│   ├── next.config.mjs
-│   ├── package-lock.json
 │   ├── package.json
-│   ├── postcss.config.mjs
-│   ├── public
-│   │   ├── file.svg
-│   │   ├── globe.svg
-│   │   ├── next.svg
-│   │   ├── vercel.svg
-│   │   └── window.svg
-│   └── src
-│       ├── app
-│       │   ├── (DashOption)
-│       │   │   ├── Dash
-│       │   │   │   └── page.jsx
-│       │   │   ├── Diagnose
-│       │   │   │   └── page.jsx
-│       │   │   ├── MedicalReport
-│       │   │   │   └── page.jsx
-│       │   │   ├── Profile
-│       │   │   │   └── page.jsx
-│       │   │   ├── SymptomScan
-│       │   │   │   └── page.jsx
-│       │   │   ├── UploadScan
-│       │   │   │   └── page.jsx
-│       │   │   ├── layout.js
-│       │   │   └── loading.js
-│       │   ├── Authentication_pages
-│       │   │   └── page.jsx
-│       │   ├── Components
-│       │   │   ├── Dashboard
-│       │   │   │   ├── Barchart.jsx
-│       │   │   │   ├── Cards.jsx
-│       │   │   │   ├── Graph.jsx
-│       │   │   │   ├── Recentscan.jsx
-│       │   │   │   ├── Score.jsx
-│       │   │   │   └── sidebar.jsx
-│       │   │   ├── Diagnose
-│       │   │   │   ├── SymptomInput.jsx
-│       │   │   │   ├── TriageDisplay.jsx
-│       │   │   │   └── XrayUpload.jsx
-│       │   │   └── Home
-│       │   │       ├── Footer
-│       │   │       │   └── Foot.jsx
-│       │   │       ├── Header
-│       │   │       │   └── Header.jsx
-│       │   │       └── Main
-│       │   │           ├── Card_sec_1.jsx
-│       │   │           ├── Card_sec_2.jsx
-│       │   │           └── Card_sec_3.jsx
-│       │   ├── api
-│       │   │   ├── auth
-│       │   │   │   └── [...all]
-│       │   │   │       └── route.js
-│       │   │   └── history
-│       │   │       └── route.js
-│       │   ├── db
-│       │   │   ├── dashboard.json
-│       │   │   ├── main_c_1.json
-│       │   │   ├── main_c_2.json
-│       │   │   ├── main_c_3.json
-│       │   │   └── recentscan.json
-│       │   ├── error.js
-│       │   ├── globals.css
-│       │   ├── layout.js
-│       │   ├── loading.js
-│       │   ├── not-found.js
-│       │   └── page.js
-│       ├── assets
+│   └── src/
+│       ├── proxy.js
+│       ├── middleware.js
+│       ├── assets/
 │       │   ├── banner.jpg
 │       │   ├── hero_img.jpg
 │       │   └── logo.png
-│       ├── lib
+│       ├── lib/
+│       │   ├── auth.js                ← Better-Auth + MongoDB adapter
 │       │   ├── auth-client.js
-│       │   ├── auth.js
+│       │   ├── DiagnosticContext.js   ← Shared state: file + scanType
 │       │   ├── loaddata.js
-│       │   └── useTriage.js
-│       └── middleware.js
-├── data
-│   ├── local_pharmacy_data.csv
-│   └── medical_protocols
-│       ├── acne_protocol.md
-│       ├── aids_protocol.md
-│       ├── alcoholic_hepatitis_protocol.md
-│       ├── allergy_protocol.md
-│       ├── ari_pneumonia_protocol.md
-│       ├── arthritis_protocol.md
-│       ├── bronchial_asthma_protocol.md
-│       ├── cervical_spondylosis_protocol.md
-│       ├── chicken_pox_protocol.md
-│       ├── chronic_cholestasis_protocol.md
-│       ├── common_cold_protocol.md
+│       │   └── useTriage.js           ← Calls POST /api/triage, saves history
+│       └── app/
+│           ├── layout.js
+│           ├── page.js                ← Landing / home page
+│           ├── globals.css
+│           ├── error.js
+│           ├── loading.js
+│           ├── not-found.js
+│           ├── api/
+│           │   ├── auth/[...all]/route.js
+│           │   └── history/route.js   ← Saves triage results to MongoDB
+│           ├── Authentication_pages/
+│           │   └── page.jsx
+│           ├── (DashOption)/          ← Protected dashboard route group
+│           │   ├── layout.js
+│           │   ├── loading.js
+│           │   ├── Dash/page.jsx
+│           │   ├── UploadScan/page.jsx ← Step 1: upload scan + select type
+│           │   ├── SymptomScan/page.jsx← Step 2: symptom input + AI analysis
+│           │   ├── MedicalReport/page.jsx
+│           │   └── Profile/page.jsx
+│           └── Components/
+│               ├── Dashboard/
+│               │   ├── Barchart.jsx
+│               │   ├── Cards.jsx
+│               │   ├── Graph.jsx
+│               │   ├── Recentscan.jsx
+│               │   ├── Score.jsx
+│               │   └── sidebar.jsx
+│               ├── Diagnose/
+│               │   ├── SymptomInput.jsx ← Text + Bengali voice input
+│               │   ├── TriageDisplay.jsx
+│               │   └── XrayUpload.jsx
+│               ├── Home/
+│               │   ├── Footer/Foot.jsx
+│               │   ├── Header/Header.jsx
+│               │   └── Main/
+│               │       ├── Card_sec_1.jsx
+│               │       ├── Card_sec_2.jsx
+│               │       └── Card_sec_3.jsx
+│               └── Profile/
+│                   └── ProfilePage.jsx
+├── data/
+│   ├── local_pharmacy_data.csv        ← Medicine pricing data (BDT, 6 regions)
+│   └── medical_protocols/             ← 43 disease protocol .md files (RAG source)
 │       ├── dengue_protocol.md
-│       ├── diabetes_protocol.md
-│       ├── diarrhoea_cholera_protocol.md
-│       ├── dimorphic_hemmorhoidspiles_protocol.md
-│       ├── drug_reaction_protocol.md
-│       ├── fungal_infection_protocol.md
-│       ├── gastroenteritis_protocol.md
-│       ├── gerd_protocol.md
-│       ├── heart_attack_protocol.md
-│       ├── hepatitis_a_protocol.md
-│       ├── hepatitis_b_protocol.md
-│       ├── hepatitis_c_protocol.md
-│       ├── hepatitis_d_protocol.md
-│       ├── hepatitis_e_protocol.md
-│       ├── hypertension_protocol.md
-│       ├── hyperthyroidism_protocol.md
-│       ├── hypoglycemia_protocol.md
-│       ├── hypothyroidism_protocol.md
-│       ├── impetigo_protocol.md
-│       ├── jaundice_protocol.md
-│       ├── malaria_protocol.md
-│       ├── migraine_protocol.md
-│       ├── osteoarthristis_protocol.md
-│       ├── paralysis_brain_hemorrhage_protocol.md
-│       ├── peptic_ulcer_diseae_protocol.md
-│       ├── pneumonia_protocol.md
-│       ├── psoriasis_protocol.md
-│       ├── tuberculosis_protocol.md
 │       ├── typhoid_protocol.md
-│       ├── urinary_tract_infection_protocol.md
-│       ├── varicose_veins_protocol.md
-│       └── vertigo_paroymsal_positional_vertigo_protocol.md
-├── docker-compose.yml
-├── package-lock.json
-├── prompt_summary_1_to_11.md
-├── seed.js
-└── server
-    ├── .dockerignore
-    ├── .env
-    ├── .env.example
+│       ├── tuberculosis_protocol.md
+│       └── ... (40 more diseases)
+└── server/
     ├── Dockerfile
-    ├── package-lock.json
     ├── package.json
-    ├── prisma
-    │   ├── migrations
-    │   │   ├── 20260502012611_init
-    │   │   │   └── migration.sql
-    │   │   └── migration_lock.toml
-    │   └── schema.prisma
-    └── src
-        ├── api
-        │   ├── controllers
-        │   │   └── triage.controller.js
-        │   └── routes
-        │       └── triage.routes.js
-        ├── index.js
-        └── services
-            ├── aiBridge.service.js
-            ├── gemini.service.js
-            └── rag.service.js
+    ├── prisma/
+    │   ├── schema.prisma              ← Patient + Report models
+    │   └── migrations/
+    └── src/
+        ├── index.js                   ← Express app; CORS, Helmet
+        ├── api/
+        │   ├── routes/triage.routes.js
+        │   └── controllers/triage.controller.js ← Orchestrates RAG→Gemini→CNN
+        └── services/
+            ├── rag.service.js         ← Mock RAG context (upgrade: pgvector)
+            ├── gemini.service.js      ← Gemini 2.5 Flash triage reasoning
+            └── aiBridge.service.js    ← Forwards X-ray to FastAPI
+```
+
+## 🔄 Triage Request Flow
+```
+User (SymptomScan page)
+  └─▶ POST /api/triage  (multipart: symptoms + optional scan file)
+        └─▶ triage.controller.js
+              ├─▶ aiBridge.service.js  → POST http://ai-service:8000/diagnose-xray
+              ├─▶ rag.service.js       → Returns Bangladesh medical protocol context
+              └─▶ gemini.service.js    → Gemini 2.5 Flash → JSON { triageLevel, assessment }
+  ◀─ Response: { triage_level, assessment, cnn_analysis }
+        └─▶ /api/history  (Next.js route) → MongoDB
 ```
 
 ## 📄 License
